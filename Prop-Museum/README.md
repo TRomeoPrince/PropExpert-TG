@@ -51,6 +51,10 @@ Each firm file is written from official firm website/help-centre material only. 
 - [UProfit](UProfit.md)
 - [Breakout Prop](Breakout-Prop.md)
 
+- [Alpha Futures](Alpha-Futures.md)
+- [Earn2Trade](Earn2Trade.md)
+- [Lucid Trading](Lucid-Trading.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
