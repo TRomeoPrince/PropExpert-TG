@@ -115,7 +115,7 @@ async function handle(msg, env) {
   const hits = await museum(env, question);
   // A firm we hold files on always goes to those files
   const known = (await env.DB.prepare("SELECT title AS n FROM museum WHERE path NOT LIKE 'museum/general/%' UNION SELECT name AS n FROM firms WHERE facts != ''").all()).results;
-  const named = !simplify && known.some((k) => question.toLowerCase().includes(k.n.toLowerCase()));
+  const named = !simplify && firmsIn(question, known.map((k) => k.n)).length > 0;
   let out = named ? "NEEDS_FIRM" : await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
   // A real general question with nothing in the museum goes to web search
   const missing = !followUp && !hits && out && !out.includes("IGNORE");
@@ -308,12 +308,13 @@ async function answer(env, question, previous) {
   const { results } = await env.DB.prepare("SELECT name, facts, source_url, checked_on, affiliate FROM firms WHERE facts != ''").all();
   const files = (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results;
   for (const f of files)
-    results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: (f.body.match(/^Date checked:(.*)$/im) || [])[1]?.trim() || "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
+    results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: (f.body.match(/Checked:\**\s*(\d{4}-\d{2}-\d{2})/i) || [])[1] || "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
   const context = (question + " " + (previous || "")).toLowerCase();
-  const named = results.filter((f) => context.includes(f.name.toLowerCase())).slice(0, 3);
+  const mentioned = firmsIn(context, results.map((f) => f.name));
+  const named = results.filter((f) => mentioned.includes(f.name)).slice(0, 3);
 
   if (named.length) {
-    const data = named.map((f) => "FIRM: " + f.name + "\nAffiliate partner: " + (f.affiliate ? "yes" : "no") + "\n" + f.facts.slice(0, 8000)).join("\n\n");
+    const data = named.map((f) => "FIRM: " + f.name + "\nAffiliate partner: " + (f.affiliate ? "yes" : "no") + "\n" + f.facts.slice(0, 10000)).join("\n\n");
     const text = await ask(env, question, previous, data);
     if (text && !text.includes("NOT_FOUND"))
       return text + "\n\nSaved info:\n" + named.map((f) => f.source_url + " (checked " + f.checked_on + ")").join("\n");
@@ -390,7 +391,7 @@ async function museum(env, question) {
   }).slice(0, 3).map((row) => row.title + ": " + row.body.replace(/^Keywords:.*$/im, "").trim()).join("\n\n");
 }
 
-// Copies museum/*.md from GitHub into D1
+// Copies museum files from GitHub into D1, 40 changed files per call
 async function sync(env) {
   const headers = { "User-Agent": "propexpert-tg" };
   if (env.GITHUB_TOKEN) headers.Authorization = "Bearer " + env.GITHUB_TOKEN;
@@ -398,27 +399,57 @@ async function sync(env) {
   if (!tree.ok) return "GitHub refused the request (" + tree.status + "). " + (env.GITHUB_TOKEN ? "Check that GITHUB_TOKEN is still valid." : "Add a read-only GITHUB_TOKEN secret in Cloudflare.");
   const files = (await tree.json()).tree.filter((f) => /^(museum\/(general|firms)|Prop-Museum)\/(?!README)[^/]+\.md$/.test(f.path));
   if (!files.length) return "No museum files found.";
-  if (files.length > 40) return "Too many files for one sync (40 max). Ask for batched sync.";
+  const have = new Map((await env.DB.prepare("SELECT DISTINCT path, sha FROM museum").all()).results.map((r) => [r.path, r.sha]));
+  const todo = files.filter((f) => have.get(f.path) !== f.sha);
+  const batch = todo.slice(0, 40);
   const rows = [];
-  for (const f of files) {
-    const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + encodeURI(f.path) + "?ref=main", {
-      headers: { ...headers, Accept: "application/vnd.github.raw+json" },
-    });
-    if (!r.ok) return "Couldn't read " + f.path + ". Nothing changed.";
-    const text = await r.text();
-    if (!f.path.startsWith("museum/general/")) {
-      const name = text.match(/^Firm:\s*(.+)$/im);
-      rows.push([f.path, name ? name[1].trim() : f.path.split("/").pop().slice(0, -3), text.slice(0, 12000)]);
-    } else {
-      for (const part of text.split(/^## /m).slice(1)) {
-        const [title, ...body] = part.split("\n");
-        rows.push([f.path, title.trim(), body.join("\n").trim()]);
+  for (let i = 0; i < batch.length; i += 8) {
+    const ok = await Promise.all(batch.slice(i, i + 8).map(async (f) => {
+      const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + encodeURI(f.path) + "?ref=main", {
+        headers: { ...headers, Accept: "application/vnd.github.raw+json" },
+      });
+      if (!r.ok) return false;
+      const text = await r.text();
+      if (f.path.startsWith("museum/general/")) {
+        for (const part of text.split(/^## /m).slice(1)) {
+          const [title, ...body] = part.split("\n");
+          rows.push([f.path, f.sha, title.trim(), body.join("\n").trim()]);
+        }
+      } else {
+        const name = text.match(/^(?:Firm:|# )\s*([^(\n]+)/im);
+        rows.push([f.path, f.sha, name ? name[1].trim() : f.path.split("/").pop().slice(0, -3).replace(/-/g, " "), text.slice(0, 12000)]);
       }
-    }
+      return true;
+    }));
+    if (ok.includes(false)) return "Couldn't read some files from GitHub. Nothing changed, try again.";
   }
-  const insert = env.DB.prepare("INSERT INTO museum (path, title, body) VALUES (?, ?, ?)");
-  await env.DB.batch([env.DB.prepare("DELETE FROM museum"), ...rows.map((r) => insert.bind(...r))]);
-  return "Synced " + files.length + " files, " + rows.length + " entries.";
+  const present = new Set(files.map((f) => f.path));
+  const stale = [...have.keys()].filter((p) => !present.has(p)).concat(batch.map((f) => f.path));
+  const remove = env.DB.prepare("DELETE FROM museum WHERE path = ?");
+  const insert = env.DB.prepare("INSERT INTO museum (path, sha, title, body) VALUES (?, ?, ?, ?)");
+  const work = [...stale.map((p) => remove.bind(p)), ...rows.map((r) => insert.bind(...r))];
+  if (work.length) await env.DB.batch(work);
+  const left = todo.length - batch.length;
+  return "Loaded " + batch.length + " file(s). " + (left ? left + " left: send /sync again." : "Museum is up to date (" + files.length + " files).");
+}
+
+// Which of these firm names does the text mention?
+function firmsIn(text, names) {
+  const split = (t) => t.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const words = split(text);
+  const grams = new Set();
+  words.forEach((_, i) => {
+    for (let n = 1; n <= 4; n++) grams.add(words.slice(i, i + n).join(""));
+  });
+  const common = ["the", "funded", "funding", "funder", "capital", "trade", "trader", "trading", "prop", "next", "top", "fast", "true", "core", "constant", "instant", "for", "one", "market", "crypto", "lucid"];
+  const firsts = names.map((n) => split(n)[0]);
+  const exact = names.filter((n) => grams.has(split(n).join("")));
+  if (exact.length) return exact;
+  // Short form such as "Apex", only when a single firm starts with that word
+  return names.filter((n, i) => {
+    const f = firsts[i];
+    return f && f.length >= 4 && !common.includes(f) && grams.has(f) && firsts.indexOf(f) === firsts.lastIndexOf(f);
+  });
 }
 
 async function tellAdmin(env, text) {
