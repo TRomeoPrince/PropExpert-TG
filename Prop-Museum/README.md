@@ -23,6 +23,9 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Instant Funding](Instant-Funding.md)
 - [FunderPro](FunderPro.md)
 - [For Traders](For-Traders.md)
+- [Fintokei](Fintokei.md)
+- [ThinkCapital](ThinkCapital.md)
+- [Blue Guardian](Blue-Guardian.md)
 
 ## Editorial rules
 
