@@ -107,12 +107,58 @@ async function handle(msg, env) {
   return reply(out);
 }
 
+// Hand-written simpler explanations: [topic, easy, easiest]
+const EASY = [
+  [/consistency/i,
+    "Consistency rule: the firm does not want one lucky day to make most of your money.\nWith a 40% rule, your best day can be at most 40 of every 100 dollars you made.\nMade $600 on Monday and $1,000 in total? That is 60%, so not yet passed. Keep trading carefully until your total is $1,500.",
+    "Think of 10 sweets. With a 40% rule, only 4 of them can come from one day. The other 6 must come from other days."],
+  [/daily loss/i,
+    "Daily loss limit: the most you can lose in one day. If the limit is $500, stop before you have lost $500 today.",
+    "It is like a daily spending limit. Once today's money for losing is finished, you must stop."],
+  [/trailing/i,
+    "Trailing drawdown: a floor you must not touch, and it follows you up.\nStart $10,000, floor $9,000. Grow to $10,500 and the floor moves to $9,500. If you then lose money, the floor stays at $9,500.",
+    "Picture a floor that rises when you climb but never goes back down. Touch it and you are out."],
+  [/drawdown/i,
+    "Drawdown: the floor your account must not touch. Start with $10,000 and a $9,000 floor, and you can lose $1,000 in total, no more.",
+    "You have $10. You must never go below $9."],
+  [/profit target/i,
+    "Profit target: the money you must make to pass. Start $10,000 with an 8% target, so you need to make $800.",
+    "It is the finish line. Make $800 and you have reached it."],
+  [/profit split/i,
+    "Profit split: how you and the firm share the profit. With 80%, you make $100, you get $80 and the firm keeps $20.",
+    "Out of every $10 you make, $8 is yours and $2 is the firm's."],
+  [/payout/i,
+    "Payout: taking your share of the profit out to yourself, after you meet the firm's rules and waiting time.",
+    "It is payday: the firm sends you your part."],
+  [/evaluation|challenge/i,
+    "Evaluation: a test. You trade, follow the rules and reach the target. Pass it and you get a funded account.",
+    "It is like a driving test. Pass first, then they give you the keys."],
+];
+
+// Picks the topic mentioned first in the message being simplified
+function easier(previous) {
+  let best, at = Infinity;
+  for (const row of EASY) {
+    if (previous === row[2]) return "Which part is confusing? Tell me and I'll explain just that part.";
+    if (previous === row[1]) return row[2];
+    const i = previous.search(row[0]);
+    if (i >= 0 && i < at) { best = row; at = i; }
+  }
+  return best ? best[1] : "";
+}
+
 const GLOSSARY = "Consistency rule: limits how much of your total profit can come from your best single day. Example with a 40% rule: total profit $1,000 means the best day should be $400 or less. If the best day was $600, total profit must reach $1,500 (600 / 0.40) to pass the rule. At many firms breaking it delays the payout or pass rather than closing the account. Tip: keep daily profits similar and stop after a big day. It is NOT about win rate or number of trades.\nDaily loss limit: the most you may lose in one day. Example: 5% of a $10,000 account is $500.\nStatic drawdown: the lowest allowed balance stays fixed. Example: $10,000 account with 10% means never below $9,000.\nTrailing drawdown: the lowest allowed level moves up as your account makes new highs and does not move back down. Some firms stop it at the starting balance.\nProfit target: the profit needed to pass a phase. Example: 8% of $10,000 is $800.\nProfit split: your share of profit paid out. Example: 80% of $1,000 is $800.\nEvaluation or challenge: the test, often one or two phases, you pass before getting a funded account.\nPayout: withdrawing your share of profit, subject to the firm's waiting period and rules.";
 
 async function explain(env, question, previous, simplify) {
+  // Saved or web answers (with links) keep their own figures, so the model handles those
+  if (simplify && !previous.includes("http")) {
+    const ready = easier(previous);
+    if (ready) return ready;
+  }
   const system = simplify
-    ? "The reader did not understand your last message. Explain the same thing much more simply, as to a complete beginner: " +
-      "short sentences, no jargon, one everyday example with small numbers. Do not add new facts or rules. Under 100 words, plain text."
+    ? "The reader did not understand your last message. Explain ONLY the one idea it is mainly about, a different and easier way. " +
+      "Do not just shorten it. Start by naming the rule, say what the trader must do, then walk through one example day by day with small dollar amounts " +
+      "that shows what passes and what fails. Keep the same meaning and percentage. No other rules. Under 90 words, plain text."
     : "You help beginners in a prop firm trading group. " +
       "If the message is not a question about prop firm trading, reply exactly IGNORE. " +
       "If it needs the rules, prices or details of a particular firm, or asks to compare or recommend firms, reply exactly NEEDS_FIRM. " +
@@ -122,7 +168,7 @@ async function explain(env, question, previous, simplify) {
     max_tokens: 350,
     temperature: 0.2,
     messages: [
-      { role: "system", content: system + "\n\nThese definitions are correct. Follow them over anything else, including your earlier message:\n" + GLOSSARY },
+      { role: "system", content: simplify ? system : system + "\n\nThese definitions are correct. Follow them over anything else, including your earlier message. Use only the one that matches the question:\n" + GLOSSARY },
       ...(previous ? [{ role: "assistant", content: previous.slice(0, 1500) }] : []),
       { role: "user", content: question },
     ],
