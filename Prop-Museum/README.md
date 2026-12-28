@@ -117,6 +117,20 @@ Each firm file is written from official firm website/help-centre material only. 
 
 - [Capital Chain](Capital-Chain.md)
 
+- [Fundora](Fundora.md)
+- [FuturesElite](FuturesElite.md)
+- [Phidias Propfirm](Phidias-Propfirm.md)
+- [Stampede](Stampede.md)
+- [Falcon Funded](Falcon-Funded.md)
+- [MarketMates / PropMate](MarketMates-PropMate.md)
+- [ScaleFunded](ScaleFunded.md)
+- [The Funded FX](The-Funded-FX.md)
+- [FundingTicks — wind-down](FundingTicks.md)
+- [Funded Engineer — closed](Funded-Engineer.md)
+- [Next Step Funded — inactive](Next-Step-Funded.md)
+- [Funded Futures Network](Funded-Futures-Network.md)
+- [Prop Number One](Prop-Number-One.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
