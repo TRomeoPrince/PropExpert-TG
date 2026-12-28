@@ -60,6 +60,8 @@ Each firm file is written from official firm website/help-centre material only. 
 - [PropShopTrader](PropShopTrader.md)
 
 - [Savius FX](Savius-FX.md)
+- [Savius — Futures](Savius-Futures.md)
+- [Funded Trader Markets](Funded-Trader-Markets.md)
 
 - [FundingTraders](FundingTraders.md)
 
