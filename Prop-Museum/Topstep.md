@@ -81,5 +81,28 @@
 - **EAs:** Not stated.
 - **Prohibited practices:** Not stated in cited payout source.
 
+## Best Trading Combine — separate limited-release product
+
+Topstep has introduced a separate Best Trading Combine in its Labs offering. It is not the same product as the Standard Trading Combine described above.
+
+| Account size | One-time fee | Profit target | Maximum Loss Limit | DLL | Consistency | Minimum days |
+|---|---:|---:|---:|---|---|---:|
+| $5K | $79 | Not shown in article excerpt | Not shown | None | None | None |
+| $10K | $159 | Not shown in article excerpt | Not shown | None | None | None |
+| $20K | $267 | Not shown in article excerpt | Not shown | None | None | None |
+| $25K | $399 | Not shown in article excerpt | Not shown | None | None | None |
+| $50K | $799 | $6,000 | $3,000 static | None | None | None |
+
+- No monthly subscription; one-time fee.
+- Free Express Funded Account activation.
+- No consistency rule, no minimum trading days and no Daily Loss Limit.
+- $50K example: $6,000 profit target and $3,000 static Maximum Loss Limit.
+- XFA payout eligibility starts at $125 eligible profit; multiple requests per day may be allowed.
+- 80/20 profit split; maximum total payouts of $50,000 per account.
+- The Best Combine does not lead to a Live Funded Account call-up. The XFA remains simulated and closes after the total payout cap, MLL breach or 30 days without a trade.
+- Product is presented as a limited Topstep Labs release; confirm current availability at checkout.
+
+**Official source:** [Best Trading Combine announcement and comparison](https://www.topstep.com/blog/best-trading-combine)
+
 ---
 **Source caution:** Prices and payout rules can change. Check the exact path and current checkout terms before purchase.
