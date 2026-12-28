@@ -110,6 +110,8 @@ Each firm file is written from official firm website/help-centre material only. 
 - [QT Funded](QT-Funded.md)
 - [FundedVerse](FundedVerse.md)
 
+- [Funding Your Trades (FYT)](Funding-Your-Trades.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
