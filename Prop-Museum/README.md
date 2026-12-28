@@ -97,6 +97,14 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Fast Track Trading](Fast-Track-Trading.md)
 - [TickTickTrader](TickTickTrader.md)
 
+- [Purdia Capital](Purdia-Capital.md)
+- [Funded Capital](Funded-Capital.md)
+- [Propulse](Propulse.md)
+- [NairaFunded](NairaFunded.md)
+- [True Forex Funds](True-Forex-Funds.md)
+- [Fidelcrest](Fidelcrest.md)
+- [Traddoo](Traddoo.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
