@@ -55,6 +55,10 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Earn2Trade](Earn2Trade.md)
 - [Lucid Trading](Lucid-Trading.md)
 
+- [OneUp Trader](OneUp-Trader.md)
+- [Crypto Fund Trader](Crypto-Fund-Trader.md)
+- [PropShopTrader](PropShopTrader.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
