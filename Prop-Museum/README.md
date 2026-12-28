@@ -112,6 +112,9 @@ Each firm file is written from official firm website/help-centre material only. 
 
 - [Funding Your Trades (FYT)](Funding-Your-Trades.md)
 
+- [Ment Funding](Ment-Funding.md)
+- [Funded Academy](Funded-Academy.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
