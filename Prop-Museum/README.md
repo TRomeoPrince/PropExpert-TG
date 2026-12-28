@@ -61,6 +61,8 @@ Each firm file is written from official firm website/help-centre material only. 
 
 - [Savius FX](Savius-FX.md)
 
+- [FundingTraders](FundingTraders.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
