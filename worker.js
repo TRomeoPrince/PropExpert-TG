@@ -303,7 +303,7 @@ function setState(env, key, value) {
 
 async function answer(env, question, previous) {
   const { results } = await env.DB.prepare("SELECT name, facts, source_url, checked_on, affiliate FROM firms WHERE facts != ''").all();
-  const files = (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path LIKE 'museum/firms/%'").all()).results;
+  const files = (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results;
   for (const f of files)
     results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
   const context = (question + " " + (previous || "")).toLowerCase();
@@ -378,6 +378,7 @@ const REPO = "TRomeoPrince/PropExpert-TG";
 // General entries whose keywords appear in the question
 async function museum(env, question) {
   const { results } = await env.DB.prepare("SELECT title, body FROM museum WHERE path LIKE 'museum/general/%'").all();
+  if (!results.length) return GLOSSARY; // not synced yet
   const q = question.toLowerCase();
   return results.filter((row) => {
     const line = row.body.match(/^Keywords:(.*)$/im);
@@ -391,7 +392,7 @@ async function sync(env) {
   const headers = { "User-Agent": "propexpert-tg" };
   const tree = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1", { headers });
   if (!tree.ok) return "GitHub refused the request (" + tree.status + "). Try again later.";
-  const files = (await tree.json()).tree.filter((f) => /^museum\/(general|firms)\/(?!README)[^/]+\.md$/.test(f.path));
+  const files = (await tree.json()).tree.filter((f) => /^(museum\/(general|firms)|Prop-Museum)\/(?!README)[^/]+\.md$/.test(f.path));
   if (!files.length) return "No museum files found.";
   if (files.length > 40) return "Too many files for one sync (40 max). Ask for batched sync.";
   const rows = [];
@@ -399,7 +400,7 @@ async function sync(env) {
     const r = await fetch("https://raw.githubusercontent.com/" + REPO + "/main/" + f.path, { headers });
     if (!r.ok) return "Couldn't read " + f.path + ". Nothing changed.";
     const text = await r.text();
-    if (f.path.startsWith("museum/firms/")) {
+    if (!f.path.startsWith("museum/general/")) {
       const name = text.match(/^Firm:\s*(.+)$/im);
       rows.push([f.path, name ? name[1].trim() : f.path.split("/").pop().slice(0, -3), text.slice(0, 12000)]);
     } else {
