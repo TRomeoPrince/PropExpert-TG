@@ -70,6 +70,13 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Bullwaves Prime](Bullwaves-Prime.md)
 - [Trade The Pool](Trade-The-Pool.md)
 
+- [Nordic-Funder](Nordic-Funder.md)
+- [PineX-Capital](PineX-Capital.md)
+- [Upcomers](Upcomers.md)
+- [Olbios-Markets](Olbios-Markets.md)
+- [Leveraged](Leveraged.md)
+- [MyFundedPerps](MyFundedPerps.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
