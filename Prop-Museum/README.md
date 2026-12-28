@@ -85,6 +85,10 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Forge-of-Traders](Forge-of-Traders.md)
 - [HexFunded](HexFunded.md)
 
+- [FXCapital3](FXCapital3.md)
+- [FundedElite](FundedElite.md)
+- [SurgeTrader](SurgeTrader.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
