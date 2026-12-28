@@ -82,6 +82,9 @@ Each firm file is written from official firm website/help-centre material only. 
 - [BluSky Trading](BluSky-Trading.md)
 - [My Forex Funds](My-Forex-Funds.md)
 
+- [Forge-of-Traders](Forge-of-Traders.md)
+- [HexFunded](HexFunded.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
