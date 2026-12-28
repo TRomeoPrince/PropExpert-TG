@@ -45,6 +45,11 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Atlas Funded](Atlas-Funded.md)
 - [Goat Funded Futures](Goat-Funded-Futures.md)
 - [Kraken Prop](Kraken-Prop.md)
+- [OneFunded](OneFunded.md)
+- [Tradeify](Tradeify.md)
+- [Bulenox](Bulenox.md)
+- [UProfit](UProfit.md)
+- [Breakout Prop](Breakout-Prop.md)
 
 ## Editorial rules
 
