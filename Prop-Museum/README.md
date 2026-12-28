@@ -77,6 +77,8 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Leveraged](Leveraged.md)
 - [MyFundedPerps](MyFundedPerps.md)
 
+- [The Trading Pit — Futures](The-Trading-Pit-Futures.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
