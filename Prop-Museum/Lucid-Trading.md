@@ -57,6 +57,65 @@ The cited sources above establish funded-stage parameters and payout conditions,
 - Overnight/weekend holding, news-event buffers, EA/bot use, copy trading, hedging, prohibited strategies, platform availability and evaluation-stage position limits: **Not stated** in the cited articles.
 - Lucid's help centre has separate rule articles; do not assume the funded-stage rules apply during evaluation.
 
+## Current evaluation-stage parameters (additional official pages)
+
+### LucidPro Evaluation
+
+| Account size | Profit target | Max loss limit | Daily loss limit | Max position |
+|---|---:|---:|---:|---|
+| $25,000 | $1,250 | $1,000 | None | 2 minis / 20 micros |
+| $50,000 | $3,000 | $2,000 | $1,200 | 4 minis / 40 micros |
+| $100,000 | $6,000 | $3,000 | $1,800 | 6 minis / 60 micros |
+| $150,000 | $9,000 | $4,500 | $2,700 | 10 minis / 100 micros |
+
+- One-time evaluation fee; no monthly rebilling.
+- No activation fee to upgrade to funded account.
+- Firm states the evaluation can be passed in one trading day.
+- The help article does not state a separate minimum trading-day requirement.
+
+### LucidFlex Evaluation
+
+| Account size | Profit target | Max loss limit | Consistency | Max position |
+|---|---:|---:|---:|---|
+| $25,000 | $1,250 | $1,000 | 40% (50% add-on) | 2 minis / 20 micros |
+| $50,000 | $3,000 | $2,000 | 40% (50% add-on) | 4 minis / 40 micros |
+| $100,000 | $6,000 | $3,000 | 40% (50% add-on) | 6 minis / 60 micros |
+| $150,000 | $9,000 | $4,500 | 40% (50% add-on) | 10 minis / 100 micros |
+
+- One-time evaluation fee; no monthly rebilling.
+- Daily Loss Limit can be configured On or Off at purchase.
+- 40% consistency is standard; 50% consistency is available as an add-on.
+- Firm states passing may be possible in 3 days at 40%, or 2 days with the 50% add-on.
+- No activation fee to upgrade to funded account.
+
+### LucidDaily Evaluation (separate product)
+
+| Account size | Profit target | Max loss limit | Consistency | Max position |
+|---|---:|---:|---:|---|
+| $25,000 | $1,250 | $1,000 | 50% | 2 minis / 20 micros |
+| $50,000 | $3,000 | $2,000 | 50% | 4 minis / 40 micros |
+| $100,000 | $6,000 | $3,000 | 50% | 6 minis / 60 micros |
+| $150,000 | $9,000 | $4,500 | 50% | 10 minis / 100 micros |
+
+- One-time fee; no monthly rebilling.
+- Customizable drawdown type: intraday for a lower evaluation price or end-of-day for more flexibility.
+- No activation fee to upgrade to funded account.
+
+### LucidMaxx (new two-step programme)
+
+The current LucidMaxx help article describes a separate two-step path:
+- Step 1 evaluation: $25K/$50K/$100K/$150K targets of $1,250/$3,000/$6,000/$9,000, 40% consistency and EOD max drawdown of $1,000/$2,000/$3,000/$4,500.
+- Step 2 Pre-Live: targets of $1,000/$2,000/$3,000/$4,500 and matching EOD max drawdown of $1,000/$2,000/$3,000/$4,500; no consistency rule in Step 2.
+- The firm states successful traders transition directly to a live account after Step 2.
+- It advertises daily payouts, no payout caps/windows, no daily loss limit, static live drawdown and live starting balance withdrawable from day one. Confirm the current programme agreement for the exact live-stage terms.
+
+Additional official sources:
+- [LucidPro Evaluation Account](https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account)
+- [LucidFlex Evaluation Account](https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account)
+- [LucidDaily Evaluation](https://support.lucidtrading.com/en/articles/15996664-luciddaily-evaluation)
+- [New LucidMaxx Programme](https://support.lucidtrading.com/en/articles/17327076-new-lucidmaxx-program)
+
+
 ## Official sources
 
 - [LucidPro Funded Account](https://support.lucidtrading.com/en/articles/12890069-lucidpro-funded-account)
