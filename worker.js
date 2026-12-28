@@ -308,7 +308,7 @@ async function answer(env, question, previous) {
   const { results } = await env.DB.prepare("SELECT name, facts, source_url, checked_on, affiliate FROM firms WHERE facts != ''").all();
   const files = (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results;
   for (const f of files)
-    results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
+    results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: (f.body.match(/^Date checked:(.*)$/im) || [])[1]?.trim() || "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
   const context = (question + " " + (previous || "")).toLowerCase();
   const named = results.filter((f) => context.includes(f.name.toLowerCase())).slice(0, 3);
 
