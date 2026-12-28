@@ -63,6 +63,8 @@ Each firm file is written from official firm website/help-centre material only. 
 
 - [FundingTraders](FundingTraders.md)
 
+- [Leeloo Trading](Leeloo-Trading.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
