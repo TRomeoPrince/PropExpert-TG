@@ -40,6 +40,11 @@ Each firm file is written from official firm website/help-centre material only. 
 - [FundedSmart](FundedSmart.md)
 - [FundedHero](FundedHero.md)
 - [My Funded Futures](MyFundedFutures.md)
+- [SFX Funded](SFX-Funded.md)
+- [Constant Funded](Constant-Funded.md)
+- [Atlas Funded](Atlas-Funded.md)
+- [Goat Funded Futures](Goat-Funded-Futures.md)
+- [Kraken Prop](Kraken-Prop.md)
 
 ## Editorial rules
 
