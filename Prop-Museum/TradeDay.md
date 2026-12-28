@@ -111,3 +111,31 @@
 
 ---
 **Additional costs/conditions:** CME professional market data for Funded Live is listed at $156 per exchange per month. Funded Sim and Funded Live availability may be jurisdiction-dependent. Prices are as stated on the source page on the checked date.
+
+
+
+## Rules update — current Rules and Fees page (checked 2026-12-28)
+
+TradeDay's current official comparison distinguishes Quick Pay and Fast Pass evaluation paths. These are product variants, not interchangeable labels.
+
+| Size | Profit target | Maximum trailing drawdown |
+|---|---:|---:|
+| $25K | $1,500 | $1,000 |
+| $50K | $3,000 | $2,000 |
+| $100K | $6,000 | $3,000 |
+| $150K | $9,000 | $4,500 |
+
+- Quick Pay evaluation: at least 5 trading days; 30% consistency rule.
+- Fast Pass evaluation: at least 3 trading days; 45% consistency rule.
+- Exceeding the best-day percentage does not automatically fail the account; the required profit target increases.
+- No daily loss limit and no evaluation time limit.
+- Trailing drawdown stops rising when it reaches the initial account balance.
+- Evaluation Quick Pay drawdown can be intraday or EOD depending on the purchased account; Fast Pass is EOD.
+- Funded Quick Pay Sim accounts use intraday drawdown; Fast Pass remains EOD.
+- Quick Pay funded accounts have no consistency rule; Fast Pass funded accounts retain 45% consistency, including accounts opened from 26 July 2026.
+- Inactivity for 30 days closes the account.
+- Tier 1 news restrictions apply to FOMC, US CPI and NFP across products, plus EIA inventories and crop reports for relevant contracts. Positions are closed automatically 2 minutes before and trading reopens 2 minutes after.
+- Overnight holding within a trading session is allowed, but positions must close 10 minutes before market close (3:50 PM CT for most CME products); no weekend or overnight session carry.
+- Permitted products are restricted to the firm's published instrument list.
+
+Official source: [TradeDay Rules and Fees](https://www.tradeday.com/rules-and-fees)
