@@ -213,6 +213,7 @@ async function explain(env, question, previous, simplify, follow, firstQuestion,
 }
 
 async function underLimit(env, userId) {
+  if ((await getState(env, "admin")) === String(userId)) return true;
   const day = new Date().toISOString().slice(0, 10);
   const row = await env.DB.prepare(
     "INSERT INTO usage (user_id, day, n) VALUES (?, ?, 1) " +
@@ -404,12 +405,16 @@ async function sync(env) {
   const todo = files.filter((f) => have.get(f.path) !== f.sha);
   const batch = todo.slice(0, 40);
   const rows = [];
+  const loaded = [];
+  let problem = 0;
   for (let i = 0; i < batch.length; i += 8) {
     const ok = await Promise.all(batch.slice(i, i + 8).map(async (f) => {
-      const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + encodeURI(f.path) + "?ref=main", {
-        headers: { ...headers, Accept: "application/vnd.github.raw+json" },
-      });
-      if (!r.ok) return false;
+      // Raw file host: does not use up the small anonymous API allowance
+      const r = await fetch("https://raw.githubusercontent.com/" + REPO + "/main/" + encodeURI(f.path), { headers: { "User-Agent": "propexpert-tg" } });
+      if (!r.ok) {
+        problem = r.status;
+        return false;
+      }
       const text = await r.text();
       if (f.path.startsWith("museum/general/")) {
         for (const part of text.split(/^## /m).slice(1)) {
@@ -422,16 +427,16 @@ async function sync(env) {
       }
       return true;
     }));
-    if (ok.includes(false)) return "Couldn't read some files from GitHub. Nothing changed, try again.";
+    loaded.push(...batch.slice(i, i + 8).filter((_, n) => ok[n]));
   }
   const present = new Set(files.map((f) => f.path));
-  const stale = [...have.keys()].filter((p) => !present.has(p)).concat(batch.map((f) => f.path));
+  const stale = [...have.keys()].filter((p) => !present.has(p)).concat(loaded.map((f) => f.path));
   const remove = env.DB.prepare("DELETE FROM museum WHERE path = ?");
   const insert = env.DB.prepare("INSERT INTO museum (path, sha, title, body) VALUES (?, ?, ?, ?)");
   const work = [...stale.map((p) => remove.bind(p)), ...rows.map((r) => insert.bind(...r))];
   if (work.length) await env.DB.batch(work);
-  const left = todo.length - batch.length;
-  return "Loaded " + batch.length + " file(s). " + (left ? left + " left: send /sync again." : "Museum is up to date (" + files.length + " files).");
+  const left = todo.length - loaded.length;
+  return "Loaded " + loaded.length + " file(s). " + (problem ? "Some failed (GitHub error " + problem + "). " : "") + (left ? left + " left: send /sync again." : "Museum is up to date (" + files.length + " files).");
 }
 
 // Which of these firm names does the text mention?
