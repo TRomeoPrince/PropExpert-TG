@@ -26,6 +26,12 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Fintokei](Fintokei.md)
 - [ThinkCapital](ThinkCapital.md)
 - [Blue Guardian](Blue-Guardian.md)
+- [FTUK](FTUK.md)
+- [Atmos Funded](Atmos-Funded.md)
+- [Orion Funded](Orion-Funded.md)
+- [Hola Prime](Hola-Prime.md)
+- [Moneta Funded](Moneta-Funded.md)
+- [PipFarm](PipFarm.md)
 
 ## Editorial rules
 
