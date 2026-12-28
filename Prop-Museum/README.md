@@ -79,6 +79,9 @@ Each firm file is written from official firm website/help-centre material only. 
 
 - [The Trading Pit — Futures](The-Trading-Pit-Futures.md)
 
+- [BluSky Trading](BluSky-Trading.md)
+- [My Forex Funds](My-Forex-Funds.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
