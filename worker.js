@@ -180,8 +180,8 @@ function easier(previous) {
 const GLOSSARY = "Consistency rule: limits how much of your total profit can come from your best single day. Example with a 40% rule: total profit $1,000 means the best day should be $400 or less. If the best day was $600, total profit must reach $1,500 (600 / 0.40) to pass the rule. At many firms breaking it delays the payout or pass rather than closing the account. Tip: keep daily profits similar and stop after a big day. It is NOT about win rate or number of trades.\nDaily loss limit: the most you may lose in one day. Example: 5% of a $10,000 account is $500.\nStatic drawdown: the lowest allowed balance stays fixed. Example: $10,000 account with 10% means never below $9,000.\nTrailing drawdown: the lowest allowed level moves up as your account makes new highs and does not move back down. Some firms stop it at the starting balance.\nProfit target: the profit needed to pass a phase. Example: 8% of $10,000 is $800.\nProfit split: your share of profit paid out. Example: 80% of $1,000 is $800.\nEvaluation or challenge: the test, often one or two phases, you pass before getting a funded account.\nPayout: withdrawing your share of profit, subject to the firm's waiting period and rules.";
 
 async function explain(env, question, previous, simplify, follow, firstQuestion, hits) {
-  // Saved or web answers (with links) keep their own figures, so the model handles those
-  if (simplify && !previous.includes("http")) {
+  // Firm answers keep their own figures, so the model handles those
+  if (simplify && (/differ by firm/i.test(previous) || EASY.some((r) => r[1] === previous || r[2] === previous))) {
     const ready = easier(previous);
     if (ready) return ready;
   }
@@ -319,7 +319,7 @@ async function answer(env, question, previous) {
     const data = named.map((f) => "FIRM: " + f.name + "\nAffiliate partner: " + (f.affiliate ? "yes" : "no") + "\n" + f.facts.slice(0, 10000)).join("\n\n");
     const text = await ask(env, question, previous, data);
     if (text && !text.includes("NOT_FOUND"))
-      return text + "\n\nSaved info:\n" + named.map((f) => f.source_url + " (checked " + f.checked_on + ")").join("\n");
+      return text;
   }
 
   const web = await search(env, question, previous);
@@ -327,7 +327,7 @@ async function answer(env, question, previous) {
   const data = web.map((w) => "PAGE: " + w.title + "\nURL: " + w.url + "\n" + w.content).join("\n\n");
   const text = await ask(env, question, previous, data);
   if (!text || text.includes("NOT_FOUND")) return "I couldn't confirm that. Please check the firm's official site. Tip: include the firm name and account type.";
-  return text + "\n\nFrom a web search, not verified by us. Check before buying:\n" + web.slice(0, 3).map((w) => w.url).join("\n");
+  return text + "\n\n(From a web search, not verified. Check before buying.)";
 }
 
 async function ask(env, question, previous, data) {
@@ -344,7 +344,7 @@ async function ask(env, question, previous, data) {
           "Prefer the firm's own website over other pages, and do not mix up different firms or account types. " +
           "If rules differ by account type, say so or ask which one. " +
           "Never state discount codes; tell the user to send /codes. Never promise profit or payouts. " +
-          "Mention if a recommended firm is an affiliate partner. Be short and use plain text.\n\nDATA:\n" + data,
+          "Mention affiliates only when a recommended firm is an affiliate partner. Never include links or source names. Be short and use plain text.\n\nDATA:\n" + data,
       },
       ...(previous ? [{ role: "assistant", content: previous.slice(0, 1000) }] : []),
       { role: "user", content: question },
