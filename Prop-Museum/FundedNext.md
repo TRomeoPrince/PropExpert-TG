@@ -39,3 +39,31 @@ Scope: CFD Stellar Challenge models only. This file records the currently retrie
 ## Other FundedNext CFD account types
 
 Not documented in this file. No rules are inferred from Stellar 1-Step or Stellar 2-Step and applied to other models.
+
+
+
+## FundedNext Futures — separate futures programme (2026)
+
+FundedNext Futures is distinct from the CFD programmes elsewhere in this file. It currently advertises Flex, Rapid Pro, Rapid Daily and Direct account models.
+
+| Model | Sizes | Target | Max loss | Daily loss | Consistency | Reward split | Reward cadence |
+|---|---|---:|---:|---:|---:|---:|---|
+| Flex | $50K/$100K/$150K | $2,500/$5,000/$8,000 | $1,500/$2,500/$4,000 EOD | None | 40% challenge only | 95% | 5 benchmark days |
+| Rapid Pro | $25K/$50K/$100K | $1,500/$3,000/$5,000 | $1,000/$2,000/$2,500 EOD | None | 40% challenge only | 90% | 3 days |
+| Rapid Daily | $25K/$50K/$100K | $1,500/$3,000/$5,000 | $1,000/$2,000/$2,500 EOD | $500/$1,000/$1,250 | None | 90% | 1 day |
+| Direct | $50K/$100K/$150K | No evaluation target | $2,000/$3,500/$5,000 EOD | $1,000/$2,000/$3,000 | 20% perpetual | 90% | 5 days |
+
+- Flex: 3/5/8 minis or 30/50/80 micros; 40% consistency applies in challenge only. Payout eligibility after 5 benchmark days and $500 cycle profit. Reward cap per cycle: $1,500/$2,500/$4,000.
+- Rapid Pro: no daily loss limit; 40% challenge consistency; 3-day reward cadence; cap per cycle $600→$850, $1,000→$1,250, $2,000→$2,500 by size.
+- Rapid Daily: no consistency; daily loss limit applies; one-day reward cadence; cap per cycle $600→$850, $1,000→$1,250, $2,000→$2,500 by size.
+- Direct: no evaluation; 20% perpetual consistency; 5-day cadence; cycle caps $1,200/$2,000/$2,500.
+- Max contract sizes vary by model and size; the current programme page lists 2/4/6 minis for Rapid and 3/5/8 minis for Flex.
+- All futures trading is simulated; rewards are based on simulated performance. Exact payout request windows, detailed funded-stage restrictions, news rules, overnight holding, platform and fees must be checked against the model-specific rules and agreement.
+
+Official sources:
+- [FundedNext Futures overview and current plan table](https://fundednext.com/futures)
+- [Futures General Rules](https://fundednext.com/general-rules/futures/trading-objectives)
+- [Rapid Pro and Rapid Daily](https://fundednext.com/futures/rapid)
+- [Futures Challenge Terms](https://fundednext.com/futures-challenge-terms)
+
+**Do not apply CFD rules to FundedNext Futures.**
