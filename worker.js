@@ -393,14 +393,17 @@ async function museum(env, question) {
 // Copies museum/*.md from GitHub into D1
 async function sync(env) {
   const headers = { "User-Agent": "propexpert-tg" };
+  if (env.GITHUB_TOKEN) headers.Authorization = "Bearer " + env.GITHUB_TOKEN;
   const tree = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1", { headers });
-  if (!tree.ok) return "GitHub refused the request (" + tree.status + "). Try again later.";
+  if (!tree.ok) return "GitHub refused the request (" + tree.status + "). " + (env.GITHUB_TOKEN ? "Check that GITHUB_TOKEN is still valid." : "Add a read-only GITHUB_TOKEN secret in Cloudflare.");
   const files = (await tree.json()).tree.filter((f) => /^(museum\/(general|firms)|Prop-Museum)\/(?!README)[^/]+\.md$/.test(f.path));
   if (!files.length) return "No museum files found.";
   if (files.length > 40) return "Too many files for one sync (40 max). Ask for batched sync.";
   const rows = [];
   for (const f of files) {
-    const r = await fetch("https://raw.githubusercontent.com/" + REPO + "/main/" + f.path, { headers });
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + encodeURI(f.path) + "?ref=main", {
+      headers: { ...headers, Accept: "application/vnd.github.raw+json" },
+    });
     if (!r.ok) return "Couldn't read " + f.path + ". Nothing changed.";
     const text = await r.text();
     if (!f.path.startsWith("museum/general/")) {
