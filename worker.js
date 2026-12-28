@@ -398,8 +398,17 @@ async function sync(env) {
   const headers = { "User-Agent": "propexpert-tg" };
   if (env.GITHUB_TOKEN) headers.Authorization = "Bearer " + env.GITHUB_TOKEN;
   const tree = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1", { headers });
-  if (!tree.ok) return "GitHub refused the request (" + tree.status + "). " + (env.GITHUB_TOKEN ? "Check that GITHUB_TOKEN is still valid." : "Add a read-only GITHUB_TOKEN secret in Cloudflare.");
-  const files = (await tree.json()).tree.filter((f) => /^(museum\/(general|firms)|Prop-Museum)\/(?!README)[^/]+\.md$/.test(f.path));
+  let listed;
+  let host = "https://raw.githubusercontent.com/" + REPO + "/main/";
+  if (tree.ok) listed = (await tree.json()).tree;
+  else {
+    // GitHub refused, so use the free jsDelivr mirror (may lag recent edits by some hours)
+    const mirror = await fetch("https://data.jsdelivr.com/v1/packages/gh/" + REPO + "@main?structure=flat");
+    if (!mirror.ok) return "GitHub (" + tree.status + ") and the mirror (" + mirror.status + ") both refused. Try again later.";
+    listed = (await mirror.json()).files.map((f) => ({ path: f.name.slice(1), sha: f.hash }));
+    host = "https://cdn.jsdelivr.net/gh/" + REPO + "@main/";
+  }
+  const files = listed.filter((f) => /^(museum\/(general|firms)|Prop-Museum)\/(?!README)[^/]+\.md$/.test(f.path));
   if (!files.length) return "No museum files found.";
   const have = new Map((await env.DB.prepare("SELECT DISTINCT path, sha FROM museum").all()).results.map((r) => [r.path, r.sha]));
   const todo = files.filter((f) => have.get(f.path) !== f.sha);
@@ -410,7 +419,7 @@ async function sync(env) {
   for (let i = 0; i < batch.length; i += 8) {
     const ok = await Promise.all(batch.slice(i, i + 8).map(async (f) => {
       // Raw file host: does not use up the small anonymous API allowance
-      const r = await fetch("https://raw.githubusercontent.com/" + REPO + "/main/" + encodeURI(f.path), { headers: { "User-Agent": "propexpert-tg" } });
+      const r = await fetch(host + encodeURI(f.path), { headers: { "User-Agent": "propexpert-tg" } });
       if (!r.ok) {
         problem = r.status;
         return false;
@@ -477,7 +486,7 @@ async function onVote(cb, env) {
 }
 
 // Returns { text, note }; empty text makes the caller use a backup
-async function askGemini(env, chat) {
+async function askGemini(env, chat, ms = 8000) {
   if (!env.GEMINI_API_KEY) return { text: "", note: "no key" };
   const system = chat.messages.filter((m) => m.role === "system").map((m) => m.content).join("\n");
   const turns = chat.messages.filter((m) => m.role !== "system");
@@ -494,7 +503,7 @@ async function askGemini(env, chat) {
         store: false,
         generation_config: { thinking_level: "low", max_output_tokens: 2000 },
       }),
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(ms),
     });
     if (!r.ok) {
       console.error("Gemini error " + r.status);
@@ -512,7 +521,8 @@ async function askGemini(env, chat) {
 
 async function testModels(env) {
   const chat = { max_tokens: 20, messages: [{ role: "user", content: "Reply with the word OK." }] };
-  const gemini = (await askGemini(env, chat)).note;
+  const start = Date.now();
+  const slow = askGemini(env, chat, 20000).then((g) => g.note + " (" + Math.round((Date.now() - start) / 1000) + "s)");
   let workers = "failed";
   try {
     if ((await env.AI.run(env.MODEL || DEFAULT_MODEL, chat)).response) workers = "working";
@@ -520,20 +530,19 @@ async function testModels(env) {
     console.error(e.message);
   }
   const nvidia = (await askNvidia(env, chat)) ? "working" : "not working";
+  const gemini = await slow;
   return "Gemini: " + gemini + "\nCloudflare: " + workers + "\nNVIDIA: " + nvidia;
 }
 
-// Gemini first, then Workers AI, then NVIDIA
+// Workers AI first while Gemini is timing out, then Gemini, then NVIDIA
 async function runModel(env, chat) {
-  const first = await askGemini(env, chat);
-  if (first.text) return first.text;
   try {
     const main = (await env.AI.run(env.MODEL || DEFAULT_MODEL, chat)).response?.trim();
     if (main) return main;
   } catch (e) {
     console.error("Workers AI failed: " + e.message);
   }
-  return askNvidia(env, chat);
+  return (await askGemini(env, chat)).text || askNvidia(env, chat);
 }
 
 // Returns "" on any problem so the caller can handle it
