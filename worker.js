@@ -70,6 +70,7 @@ async function handle(msg, env) {
     return reply("Thanks, I've passed it on.");
   }
   if (cmd && cmd[1].toLowerCase() === "sync" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await sync(env));
+  if (cmd && cmd[1].toLowerCase() === "aitest" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await testModels(env));
   const adminReply = await adminCommands(msg, cmd, text, env);
   if (adminReply !== null) return reply(adminReply);
 
@@ -470,8 +471,57 @@ async function onVote(cb, env) {
   await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: "Thanks for the feedback" });
 }
 
-// Stronger Workers AI model first, NVIDIA as backup
+// Returns { text, note }; empty text makes the caller use a backup
+async function askGemini(env, chat) {
+  if (!env.GEMINI_API_KEY) return { text: "", note: "no key" };
+  const system = chat.messages.filter((m) => m.role === "system").map((m) => m.content).join("\n");
+  const turns = chat.messages.filter((m) => m.role !== "system");
+  const input = turns.length === 1 ? turns[0].content :
+    turns.map((m) => (m.role === "user" ? "User: " : "You: ") + m.content).join("\n\n");
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      method: "POST",
+      headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: env.GEMINI_MODEL || "gemini-4-hydrogen",
+        system_instruction: system,
+        input,
+        store: false,
+        generation_config: { thinking_level: "low", max_output_tokens: 2000 },
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!r.ok) {
+      console.error("Gemini error " + r.status);
+      return { text: "", note: "error " + r.status };
+    }
+    const data = await r.json();
+    const text = (data.steps || []).filter((x) => x.type === "model_output")
+      .flatMap((x) => x.content || []).map((c) => c.text || "").join("").trim();
+    return { text, note: text ? "working" : "empty reply" };
+  } catch (e) {
+    console.error("Gemini failed: " + e.message);
+    return { text: "", note: "no response" };
+  }
+}
+
+async function testModels(env) {
+  const chat = { max_tokens: 20, messages: [{ role: "user", content: "Reply with the word OK." }] };
+  const gemini = (await askGemini(env, chat)).note;
+  let workers = "failed";
+  try {
+    if ((await env.AI.run(env.MODEL || DEFAULT_MODEL, chat)).response) workers = "working";
+  } catch (e) {
+    console.error(e.message);
+  }
+  const nvidia = (await askNvidia(env, chat)) ? "working" : "not working";
+  return "Gemini: " + gemini + "\nCloudflare: " + workers + "\nNVIDIA: " + nvidia;
+}
+
+// Gemini first, then Workers AI, then NVIDIA
 async function runModel(env, chat) {
+  const first = await askGemini(env, chat);
+  if (first.text) return first.text;
   try {
     const main = (await env.AI.run(env.MODEL || DEFAULT_MODEL, chat)).response?.trim();
     if (main) return main;
