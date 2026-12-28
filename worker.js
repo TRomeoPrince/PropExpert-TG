@@ -5,7 +5,7 @@
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const DAILY_LIMIT = 10; // AI questions per user per day (UTC)
 
-const HELP = "Ask me about prop firms.\n/ask your question\n/firms - firms I have verified data for\n/codes - current discount codes\nAlways confirm rules on the firm's official site before buying.";
+const HELP = "Ask me about prop firms.\n/ask your question\n/firms - firms I have verified data for\n/codes - current discount codes\n/feedback your message\nAlways confirm rules on the firm's official site before buying.";
 
 export default {
   async fetch(request, env, ctx) {
@@ -17,7 +17,7 @@ export default {
       const r = await tg(env, "setWebhook", {
         url: url.origin + "/webhook",
         secret_token: env.WEBHOOK_SECRET,
-        allowed_updates: ["message"],
+        allowed_updates: ["message", "callback_query"],
       });
       return new Response(await r.text());
     }
@@ -27,7 +27,7 @@ export default {
       return new Response("Forbidden", { status: 403 });
 
     const update = await request.json();
-    ctx.waitUntil(handle(update.message, env).catch((e) => console.error(e.stack || e.message)));
+    ctx.waitUntil((update.callback_query ? onVote(update.callback_query, env) : handle(update.message, env)).catch((e) => console.error(e.stack || e.message)));
     return new Response("OK");
   },
 };
@@ -52,8 +52,9 @@ async function handle(msg, env) {
   if (!msg?.text || msg.from?.is_bot || msg.is_automatic_forward) return;
   const bot = env.BOT_USERNAME.toLowerCase();
   const text = msg.text.trim();
-  const reply = (t) =>
+  const reply = (t, rate) =>
     tg(env, "sendMessage", {
+      ...(rate ? { reply_markup: { inline_keyboard: [[{ text: "👍", callback_data: "fb:1" }, { text: "👎", callback_data: "fb:0" }]] } } : {}),
       chat_id: msg.chat.id,
       text: t.slice(0, 4000),
       reply_parameters: { message_id: msg.message_id },
@@ -63,6 +64,12 @@ async function handle(msg, env) {
   const cmd = text.match(/^\/(\w+)(?:@(\w+))?\s*([\s\S]*)$/);
   if (cmd && cmd[2] && cmd[2].toLowerCase() !== bot) return; // meant for another bot
 
+  if (cmd && cmd[1].toLowerCase() === "feedback") {
+    if (!cmd[3].trim()) return reply("Type your feedback after /feedback");
+    await tellAdmin(env, "Feedback from " + (msg.from.first_name || msg.from.id) + ":\n" + cmd[3].trim().slice(0, 1000));
+    return reply("Thanks, I've passed it on.");
+  }
+  if (cmd && cmd[1].toLowerCase() === "sync" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await sync(env));
   const adminReply = await adminCommands(msg, cmd, text, env);
   if (adminReply !== null) return reply(adminReply);
 
@@ -105,17 +112,25 @@ async function handle(msg, env) {
   const previous = follow ? last.a : msg.reply_to_message?.text;
   const followUp = !!previous && (repliedToBot || follow);
   const simplify = followUp && SIMPLER.test(question);
-  let out = await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "");
-  if (out.includes("NEEDS_FIRM")) {
+  const hits = await museum(env, question);
+  let out = await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
+  // A real general question with nothing in the museum goes to web search
+  const missing = !followUp && !hits && out && !out.includes("IGNORE");
+  if (out.includes("NEEDS_FIRM") || missing) {
+    const general = out.includes("NEEDS_FIRM") ? "" : out;
     out = await answer(env, question, previous);
-    if (auto && out.startsWith("I couldn't")) return;
+    const failed = out.startsWith("I couldn't");
+    if (failed || out.includes("From a web search"))
+      await tellAdmin(env, "Not in the museum:\n" + question + (failed ? "\n(Web search found nothing reliable either.)" : "\n(Answered from web search.)"));
+    if (failed && general) out = general;
+    else if (failed && auto) return;
   } else if (!out || out.includes("IGNORE")) {
     if (auto || followUp) return;
     out = "I can help with prop firm questions. Try asking about a rule or a firm.";
   }
   // Remember the topic, not the latest follow-up words
   await setState(env, key, JSON.stringify({ t: Date.now(), q: followUp && last ? last.q : question, a: out.slice(0, 1500) }));
-  return reply(out);
+  return reply(out, true);
 }
 
 // Hand-written simpler explanations: [topic, easy, easiest]
@@ -160,7 +175,7 @@ function easier(previous) {
 
 const GLOSSARY = "Consistency rule: limits how much of your total profit can come from your best single day. Example with a 40% rule: total profit $1,000 means the best day should be $400 or less. If the best day was $600, total profit must reach $1,500 (600 / 0.40) to pass the rule. At many firms breaking it delays the payout or pass rather than closing the account. Tip: keep daily profits similar and stop after a big day. It is NOT about win rate or number of trades.\nDaily loss limit: the most you may lose in one day. Example: 5% of a $10,000 account is $500.\nStatic drawdown: the lowest allowed balance stays fixed. Example: $10,000 account with 10% means never below $9,000.\nTrailing drawdown: the lowest allowed level moves up as your account makes new highs and does not move back down. Some firms stop it at the starting balance.\nProfit target: the profit needed to pass a phase. Example: 8% of $10,000 is $800.\nProfit split: your share of profit paid out. Example: 80% of $1,000 is $800.\nEvaluation or challenge: the test, often one or two phases, you pass before getting a funded account.\nPayout: withdrawing your share of profit, subject to the firm's waiting period and rules.";
 
-async function explain(env, question, previous, simplify, follow, firstQuestion) {
+async function explain(env, question, previous, simplify, follow, firstQuestion, hits) {
   // Saved or web answers (with links) keep their own figures, so the model handles those
   if (simplify && !previous.includes("http")) {
     const ready = easier(previous);
@@ -184,7 +199,7 @@ async function explain(env, question, previous, simplify, follow, firstQuestion)
     max_tokens: 350,
     temperature: 0.2,
     messages: [
-      { role: "system", content: simplify ? system : system + "\n\nThese definitions are correct. Follow them over anything else, including your earlier message. Use only the one that matches the question:\n" + GLOSSARY },
+      { role: "system", content: simplify ? system : system + "\n\nThese definitions are correct. Follow them over anything else, including your earlier message. Use only the one that matches the question:\n" + (hits || GLOSSARY) },
       ...(firstQuestion ? [{ role: "user", content: firstQuestion }] : []),
       ...(previous ? [{ role: "assistant", content: previous.slice(0, 1500) }] : []),
       { role: "user", content: question },
@@ -288,6 +303,9 @@ function setState(env, key, value) {
 
 async function answer(env, question, previous) {
   const { results } = await env.DB.prepare("SELECT name, facts, source_url, checked_on, affiliate FROM firms WHERE facts != ''").all();
+  const files = (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path LIKE 'museum/firms/%'").all()).results;
+  for (const f of files)
+    results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
   const context = (question + " " + (previous || "")).toLowerCase();
   const named = results.filter((f) => context.includes(f.name.toLowerCase())).slice(0, 3);
 
@@ -353,6 +371,65 @@ async function search(env, question, previous) {
     console.error("Tavily failed: " + e.message);
     return [];
   }
+}
+
+const REPO = "TRomeoPrince/PropExpert-TG";
+
+// General entries whose keywords appear in the question
+async function museum(env, question) {
+  const { results } = await env.DB.prepare("SELECT title, body FROM museum WHERE path LIKE 'museum/general/%'").all();
+  const q = question.toLowerCase();
+  return results.filter((row) => {
+    const line = row.body.match(/^Keywords:(.*)$/im);
+    const words = (line ? line[1] : row.title).split(",").map((w) => w.trim().toLowerCase()).filter(Boolean);
+    return words.some((w) => new RegExp("\\b" + w + "(s|es)?\\b").test(q));
+  }).slice(0, 3).map((row) => row.title + ": " + row.body.replace(/^Keywords:.*$/im, "").trim()).join("\n\n");
+}
+
+// Copies museum/*.md from GitHub into D1
+async function sync(env) {
+  const headers = { "User-Agent": "propexpert-tg" };
+  const tree = await fetch("https://api.github.com/repos/" + REPO + "/git/trees/main?recursive=1", { headers });
+  if (!tree.ok) return "GitHub refused the request (" + tree.status + "). Try again later.";
+  const files = (await tree.json()).tree.filter((f) => /^museum\/(general|firms)\/(?!README)[^/]+\.md$/.test(f.path));
+  if (!files.length) return "No museum files found.";
+  if (files.length > 40) return "Too many files for one sync (40 max). Ask for batched sync.";
+  const rows = [];
+  for (const f of files) {
+    const r = await fetch("https://raw.githubusercontent.com/" + REPO + "/main/" + f.path, { headers });
+    if (!r.ok) return "Couldn't read " + f.path + ". Nothing changed.";
+    const text = await r.text();
+    if (f.path.startsWith("museum/firms/")) {
+      const name = text.match(/^Firm:\s*(.+)$/im);
+      rows.push([f.path, name ? name[1].trim() : f.path.split("/").pop().slice(0, -3), text.slice(0, 12000)]);
+    } else {
+      for (const part of text.split(/^## /m).slice(1)) {
+        const [title, ...body] = part.split("\n");
+        rows.push([f.path, title.trim(), body.join("\n").trim()]);
+      }
+    }
+  }
+  const insert = env.DB.prepare("INSERT INTO museum (path, title, body) VALUES (?, ?, ?)");
+  await env.DB.batch([env.DB.prepare("DELETE FROM museum"), ...rows.map((r) => insert.bind(...r))]);
+  return "Synced " + files.length + " files, " + rows.length + " entries.";
+}
+
+async function tellAdmin(env, text) {
+  const admin = await getState(env, "admin");
+  if (admin) await tg(env, "sendMessage", { chat_id: Number(admin), text: text.slice(0, 4000) });
+}
+
+async function onVote(cb, env) {
+  const good = cb.data === "fb:1";
+  const msg = cb.message;
+  if (msg) {
+    const id = msg.chat.id + ":" + msg.message_id + ":" + cb.from.id;
+    const first = !(await getState(env, "vote:" + id));
+    await setState(env, "vote:" + id, good ? "1" : "0");
+    if (first && !good)
+      await tellAdmin(env, "👎 from " + (cb.from.first_name || cb.from.id) + "\nQ: " + (msg.reply_to_message?.text || "?") + "\nA: " + (msg.text || "?"));
+  }
+  await tg(env, "answerCallbackQuery", { callback_query_id: cb.id, text: "Thanks for the feedback" });
 }
 
 // Stronger Workers AI model first, NVIDIA as backup
