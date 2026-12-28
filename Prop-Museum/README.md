@@ -22,6 +22,7 @@ Each firm file is written from official firm website/help-centre material only. 
 - [AudaCity Capital](AudaCity-Capital.md)
 - [Instant Funding](Instant-Funding.md)
 - [FunderPro](FunderPro.md)
+- [For Traders](For-Traders.md)
 
 ## Editorial rules
 
