@@ -113,7 +113,10 @@ async function handle(msg, env) {
   const followUp = !!previous && (repliedToBot || follow);
   const simplify = followUp && SIMPLER.test(question);
   const hits = await museum(env, question);
-  let out = await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
+  // A firm we hold files on always goes to those files
+  const known = (await env.DB.prepare("SELECT title AS n FROM museum WHERE path NOT LIKE 'museum/general/%' UNION SELECT name AS n FROM firms WHERE facts != ''").all()).results;
+  const named = !simplify && known.some((k) => question.toLowerCase().includes(k.n.toLowerCase()));
+  let out = named ? "NEEDS_FIRM" : await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
   // A real general question with nothing in the museum goes to web search
   const missing = !followUp && !hits && out && !out.includes("IGNORE");
   if (out.includes("NEEDS_FIRM") || missing) {
