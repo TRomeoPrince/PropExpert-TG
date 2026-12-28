@@ -36,6 +36,10 @@ Each firm file is written from official firm website/help-centre material only. 
 - [TradeDay](TradeDay.md)
 - [HyroTrader](HyroTrader.md)
 - [Apex Trader Funding](Apex-Trader-Funding.md)
+- [Core Funded](Core-Funded.md)
+- [FundedSmart](FundedSmart.md)
+- [FundedHero](FundedHero.md)
+- [My Funded Futures](MyFundedFutures.md)
 
 ## Editorial rules
 
