@@ -59,6 +59,8 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Crypto Fund Trader](Crypto-Fund-Trader.md)
 - [PropShopTrader](PropShopTrader.md)
 
+- [Savius FX](Savius-FX.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
