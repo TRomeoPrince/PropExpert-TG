@@ -91,6 +91,12 @@ Each firm file is written from official firm website/help-centre material only. 
 - [FundedElite](FundedElite.md)
 - [SurgeTrader](SurgeTrader.md)
 
+- [Lumen Futures](Lumen-Futures.md)
+- [TradeFundrr](TradeFundrr.md)
+- [The Futures Desk](The-Futures-Desk.md)
+- [Fast Track Trading](Fast-Track-Trading.md)
+- [TickTickTrader](TickTickTrader.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
