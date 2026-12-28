@@ -65,6 +65,11 @@ Each firm file is written from official firm website/help-centre material only. 
 
 - [Leeloo Trading](Leeloo-Trading.md)
 
+- [FXIFY](FXIFY.md)
+- [SabioTrade](SabioTrade.md)
+- [Bullwaves Prime](Bullwaves-Prime.md)
+- [Trade The Pool](Trade-The-Pool.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
