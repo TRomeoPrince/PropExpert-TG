@@ -32,6 +32,10 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Hola Prime](Hola-Prime.md)
 - [Moneta Funded](Moneta-Funded.md)
 - [PipFarm](PipFarm.md)
+- [Topstep](Topstep.md)
+- [TradeDay](TradeDay.md)
+- [HyroTrader](HyroTrader.md)
+- [Apex Trader Funding](Apex-Trader-Funding.md)
 
 ## Editorial rules
 
