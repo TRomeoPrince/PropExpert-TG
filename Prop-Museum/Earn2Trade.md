@@ -59,6 +59,18 @@ Do not substitute values from one programme or account size for another.
 - Detailed EA/bot rules, prohibited strategies, platform list, exact account-specific daily loss and drawdown figures: **Not stated** in the sources linked here.
 - No overnight positions; all positions/orders must be closed by the stated daily cutoff.
 
+## Purchase model update — evaluations bought on/after 22 December 2026
+
+Earn2Trade announced a transition from monthly subscriptions to one-time payments:
+- New evaluations purchased on or after 22 December 2026 are one-time purchases covering 60 calendar days.
+- No monthly subscription renewal applies to these new purchases.
+- A paid reset restores the starting balance and starts a fresh 60-day period.
+- Reset price is fixed at $5 below the original price paid; discounts on the original purchase carry over.
+- Existing TCP and Gauntlet Mini subscriptions remain under their previous terms during the transition; final subscription renewals are scheduled by 30 January 2027.
+- The firm says the payment change does not change each programme's trading rules or funding conditions.
+
+This is a purchase-date distinction: do not apply the new 60-day one-time payment model retroactively to older subscription accounts.
+
 ## Official sources
 
 - [Evaluation Rules](https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules)
