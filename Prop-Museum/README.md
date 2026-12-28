@@ -18,6 +18,10 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Top One Trader](Top-One-Trader.md)
 - [Maven Trading](Maven-Trading.md)
 - [BrightFunded](BrightFunded.md)
+- [Goat Funded Trader](Goat-Funded-Trader.md)
+- [AudaCity Capital](AudaCity-Capital.md)
+- [Instant Funding](Instant-Funding.md)
+- [FunderPro](FunderPro.md)
 
 ## Editorial rules
 
