@@ -105,6 +105,11 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Fidelcrest](Fidelcrest.md)
 - [Traddoo](Traddoo.md)
 
+
+- [Funder Trading](Funder-Trading.md)
+- [QT Funded](QT-Funded.md)
+- [FundedVerse](FundedVerse.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
