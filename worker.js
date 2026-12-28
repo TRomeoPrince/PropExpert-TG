@@ -42,7 +42,10 @@ function tg(env, method, body) {
 
 const TOPIC = /consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
 const ASKING = /\?|\b(what|how|why|which|explain|meaning|mean|anyone|help|understand|can (i|we|you)|does|do i|is it)\b/i;
-const SIMPLER = /simpl|understand|confus|explain (again|more|it)|example|break (it )?down|i.?m lost/i;
+const SIMPLER = /simpl|(don.?t|do not|didn.?t|not) (really )?understand|confus|explain (again|it simply|easier)|break (it )?down|i.?m lost/i;
+// Openers that continue a recent answer even without using Telegram's reply
+const FOLLOW = /^(so|and|but|then|what about|why|how about|explain|give|simpl\w*|i (don.?t|still))\b/i;
+const MEMORY_MS = 10 * 60 * 1000;
 
 async function handle(msg, env) {
   // Skip bots and channel posts forwarded into the discussion group
@@ -64,6 +67,11 @@ async function handle(msg, env) {
   if (adminReply !== null) return reply(adminReply);
 
   const repliedToBot = msg.reply_to_message?.from?.username?.toLowerCase() === bot;
+  const key = "last:" + msg.chat.id + ":" + msg.from.id;
+  const saved = await getState(env, key);
+  let last = saved ? JSON.parse(saved) : null;
+  if (last && Date.now() - last.t > MEMORY_MS) last = null;
+  const follow = !!last && !cmd && !msg.reply_to_message?.from && (msg.chat.type === "private" || FOLLOW.test(text));
   let question;
   let auto = false;
   if (cmd) {
@@ -75,7 +83,7 @@ async function handle(msg, env) {
     question = cmd[3];
   } else {
     const tagged = text.toLowerCase().includes("@" + bot);
-    if (msg.chat.type !== "private" && !tagged && !repliedToBot) {
+    if (msg.chat.type !== "private" && !tagged && !repliedToBot && !follow) {
       // Unprompted: only likely prop firm questions, not members replying to each other
       if (msg.reply_to_message?.from && !msg.reply_to_message.is_automatic_forward && !msg.reply_to_message.forum_topic_created) return;
       if (text.length > 400 || !TOPIC.test(text) || !ASKING.test(text)) return;
@@ -94,16 +102,19 @@ async function handle(msg, env) {
     return reply("You've reached today's question limit. Try again tomorrow.");
   }
 
-  const previous = msg.reply_to_message?.text;
-  const simplify = repliedToBot && previous && SIMPLER.test(question);
-  let out = await explain(env, question, previous, simplify);
+  const previous = follow ? last.a : msg.reply_to_message?.text;
+  const followUp = !!previous && (repliedToBot || follow);
+  const simplify = followUp && SIMPLER.test(question);
+  let out = await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "");
   if (out.includes("NEEDS_FIRM")) {
     out = await answer(env, question, previous);
     if (auto && out.startsWith("I couldn't")) return;
   } else if (!out || out.includes("IGNORE")) {
-    if (auto) return;
+    if (auto || followUp) return;
     out = "I can help with prop firm questions. Try asking about a rule or a firm.";
   }
+  // Remember the topic, not the latest follow-up words
+  await setState(env, key, JSON.stringify({ t: Date.now(), q: followUp && last ? last.q : question, a: out.slice(0, 1500) }));
   return reply(out);
 }
 
@@ -149,7 +160,7 @@ function easier(previous) {
 
 const GLOSSARY = "Consistency rule: limits how much of your total profit can come from your best single day. Example with a 40% rule: total profit $1,000 means the best day should be $400 or less. If the best day was $600, total profit must reach $1,500 (600 / 0.40) to pass the rule. At many firms breaking it delays the payout or pass rather than closing the account. Tip: keep daily profits similar and stop after a big day. It is NOT about win rate or number of trades.\nDaily loss limit: the most you may lose in one day. Example: 5% of a $10,000 account is $500.\nStatic drawdown: the lowest allowed balance stays fixed. Example: $10,000 account with 10% means never below $9,000.\nTrailing drawdown: the lowest allowed level moves up as your account makes new highs and does not move back down. Some firms stop it at the starting balance.\nProfit target: the profit needed to pass a phase. Example: 8% of $10,000 is $800.\nProfit split: your share of profit paid out. Example: 80% of $1,000 is $800.\nEvaluation or challenge: the test, often one or two phases, you pass before getting a funded account.\nPayout: withdrawing your share of profit, subject to the firm's waiting period and rules.";
 
-async function explain(env, question, previous, simplify) {
+async function explain(env, question, previous, simplify, follow, firstQuestion) {
   // Saved or web answers (with links) keep their own figures, so the model handles those
   if (simplify && !previous.includes("http")) {
     const ready = easier(previous);
@@ -159,6 +170,11 @@ async function explain(env, question, previous, simplify) {
     ? "The reader did not understand your last message. Explain ONLY the one idea it is mainly about, a different and easier way. " +
       "Do not just shorten it. Start by naming the rule, say what the trader must do, then walk through one example day by day with small dollar amounts " +
       "that shows what passes and what fails. Keep the same meaning and percentage. No other rules. Under 90 words, plain text."
+    : follow
+    ? "You are a patient prop firm tutor in the middle of a conversation. The new message is a follow-up to your last message, " +
+      "so answer it directly in that context, keeping any everyday example already in use. If they ask for more, add detail and a worked example. " +
+      "If it is only thanks or a reaction, reply exactly IGNORE. If it needs a particular firm's rules or prices, reply exactly NEEDS_FIRM. " +
+      "Never promise profit. Simple everyday English, under 120 words, plain text."
     : "You help beginners in a prop firm trading group. " +
       "If the message is not a question about prop firm trading, reply exactly IGNORE. " +
       "If it needs the rules, prices or details of a particular firm, or asks to compare or recommend firms, reply exactly NEEDS_FIRM. " +
@@ -169,6 +185,7 @@ async function explain(env, question, previous, simplify) {
     temperature: 0.2,
     messages: [
       { role: "system", content: simplify ? system : system + "\n\nThese definitions are correct. Follow them over anything else, including your earlier message. Use only the one that matches the question:\n" + GLOSSARY },
+      ...(firstQuestion ? [{ role: "user", content: firstQuestion }] : []),
       ...(previous ? [{ role: "assistant", content: previous.slice(0, 1500) }] : []),
       { role: "user", content: question },
     ],
