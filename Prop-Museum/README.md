@@ -318,3 +318,18 @@ These profiles are separate from retail evaluation/challenge providers.
 - [26 Miles Capital](26-Miles-Capital.md)
 - [3Red Partners](3Red-Partners.md)
 - [D. E. Shaw](D-E-Shaw.md) — provisional profile pending deeper source verification
+
+## Additional retail programmes and legacy brands
+
+- [4PropTrader](4PropTrader.md) — separate Futures and CFD programmes
+- [Alpine Funded](Alpine-Funded.md) — Alpine Pass, Base Camp and 2-Step
+- [Alpha Dog Funding](Alpha-Dog-Funding.md) — futures
+- [Amadeux](Amadeux.md) — evaluation with independent broker execution
+- [AstroFund](AstroFund.md) — site under maintenance at last check
+- [Blink Funding](Blink-Funding.md) — public rule matrix incomplete
+- [CoinProp](CoinProp.md) — crypto-native simulated evaluations
+- [AXIS Funded](AXIS-Funded.md)
+- [Day One Funded — Genesis](Day-One-Funded-Genesis.md)
+- [Day One Funded — Futures](Day-One-Funded-Futures.md)
+- [BloomFunded](BloomFunded.md) — synthetic indices only
+- [My Flash Funding](My-Flash-Funding.md) — historical brand, acquired by Sway Funded
