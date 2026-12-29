@@ -230,3 +230,13 @@ These profiles are separate from retail evaluation/challenge providers.
 - [WSFunded / Wall Street Funded](WSFunded.md) — partially verified; numerical rules pending official confirmation
 - [DNA Funded](DNA-Funded.md) — historical record; apparently inactive/unavailable, no official closure notice verified
 - [Take Profit Trader](Take-Profit-Trader.md)
+
+## More institutional trading firms
+
+- [Flow Traders](Flow-Traders.md)
+- [Akuna Capital](Akuna-Capital.md)
+- [Belvedere Trading](Belvedere-Trading.md)
+- [Wolverine Trading](Wolverine-Trading.md)
+- [Maven Securities](Maven-Securities.md) — distinct from retail Maven Trading
+- [Headlands Technologies](Headlands-Technologies.md)
+- [XTX Markets](XTX-Markets.md) — official warning: no retail investor products or XTX-branded crypto offers
