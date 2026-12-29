@@ -5,7 +5,7 @@
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const DAILY_LIMIT = 10; // AI questions per user per day (UTC)
 
-const HELP = "Ask me about prop firms.\n/ask your question\n/firms - firms I have verified data for\n/codes - current discount codes\n/feedback your message\nAlways confirm rules on the firm's official site before buying.";
+const HELP = "Ask me about prop firms.\n/ask your question\n/price Firm Name - current account prices\n/firms - firms I have verified data for\n/codes - current discount codes\n/feedback your message\nPrices are time-sensitive; confirm at the official checkout.";
 
 export default {
   async fetch(request, env, ctx) {
@@ -40,7 +40,7 @@ function tg(env, method, body) {
   });
 }
 
-const TOPIC = /consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
+const TOPIC = /price|pricing|cost|fees?|how much|cheapest|consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
 const ASKING = /\?|\b(what|how|why|which|explain|meaning|mean|anyone|help|understand|can (i|we|you)|does|do i|is it)\b/i;
 const SIMPLER = /simpl|(don.?t|do not|didn.?t|not) (really )?understand|confus|explain (again|it simply|easier)|break (it )?down|i.?m lost/i;
 // Openers that continue a recent answer even without using Telegram's reply
@@ -88,8 +88,11 @@ async function handle(msg, env) {
     if (name === "start" || name === "help") return reply(HELP);
     if (name === "firms") return reply(await listFirms(env));
     if (name === "codes") return reply(await listCodes(env));
-    if (name !== "ask") return;
-    question = cmd[3];
+    if (name === "price" || name === "prices") {
+      if (!cmd[3].trim()) return reply("Use: /price Firm Name\\nExample: /price FTMO");
+      question = "What are the current challenge and account prices for " + cmd[3].trim() + "?";
+    } else if (name === "ask") question = cmd[3];
+    else return;
   } else {
     const tagged = text.toLowerCase().includes("@" + bot);
     if (msg.chat.type !== "private" && !tagged && !repliedToBot && !follow) {
