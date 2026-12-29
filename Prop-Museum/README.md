@@ -382,3 +382,10 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Vanta Trading](Vanta-Trading.md) — Classic, Grow/Pro progression and Instant Funded
 - [Sure Leverage Funding](Sure-Leverage-Funding.md) — Instant Zero, Static, 1-Step, 2-Step and EA Challenge
 - [Traders Launch](Traders-Launch.md) — Premium Futures, Legacy NYC, Static Futures and Crypto
+
+
+## More additions from the supplied master list
+
+- [IC Funded](IC-Funded.md) — Professional, Accelerated, Swing and Instant models
+- [FundYourFX](FundYourFX.md) — Classic, Pro, Instant and time-boxed challenge products
+- [FOREXIVE](Forexive.md) — 1-Step, 2-Step, Instant and Access models
