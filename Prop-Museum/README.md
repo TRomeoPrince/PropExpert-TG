@@ -367,3 +367,10 @@ These profiles are separate from retail evaluation/challenge providers.
 - [BestProp4U](BestProp4U.md) — multi-market, multi-model programme; plan rules kept separate
 - [CK Propfirm](CK-Propfirm.md) — 2-Step, 1-Step and Instant Funding models
 - [Pipcy](Pipcy.md) — Classic and Pips Mastery products
+
+
+## Further original-list additions
+
+- [Funded Family One](Funded-Family-One.md) — formerly Funded Futures Family; futures plans documented separately
+- [Bridge Funded](Bridge-Funded.md) — 1-Step, 2-Step and other advertised routes
+- [FundedCobra](Funded-Cobra.md) — Cobra Easy, Cobra Daily, King Cobra and Venom 2.0 instant models
