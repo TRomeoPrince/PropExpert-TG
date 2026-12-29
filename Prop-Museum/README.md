@@ -160,6 +160,14 @@ Prices are snapshots checked on 29 December 2026. Treat promotions and checkout 
 - [The Funded Talent prices](Price-The-Funded-Talent.md)
 - [Legion Funding prices](Price-Legion-Funding.md)
 
+- [City Traders Imperium](City-Traders-Imperium.md)
+- [Alpha Trader Firm / Alpha Funded](Alpha-Trader-Firm.md)
+- [The Trading Pit — CFD and Stocks](The-Trading-Pit-CFD-Stocks.md)
+
+- [City Traders Imperium prices](Price-City-Traders-Imperium.md)
+- [Maven Trading prices](Price-Maven-Trading.md)
+- [The Trading Pit — CFD and Stocks prices](Price-The-Trading-Pit-CFD-Stocks.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
