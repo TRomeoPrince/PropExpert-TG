@@ -89,7 +89,7 @@ async function handle(msg, env) {
     if (name === "firms") return reply(await listFirms(env));
     if (name === "codes") return reply(await listCodes(env));
     if (name === "price" || name === "prices") {
-      if (!cmd[3].trim()) return reply("Use: /price Firm Name\\nExample: /price FTMO");
+      if (!cmd[3].trim()) return reply("Use: /price Firm Name\nExample: /price FTMO");
       question = "What are the current challenge and account prices for " + cmd[3].trim() + "?";
     } else if (name === "ask") question = cmd[3];
     else return;
