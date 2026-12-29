@@ -295,3 +295,15 @@ These profiles are separate from retail evaluation/challenge providers.
 - [ABC arbitrage](ABC-Arbitrage.md)
 - [Arfima Trading](Arfima-Trading.md)
 - [Caladan](Caladan.md) — institutional digital-asset liquidity provider
+
+## Additional institutional trading and digital-asset firms
+
+- [NK Securities Research](NK-Securities-Research.md)
+- [GTS](GTS.md)
+- [BlockTech](BlockTech.md)
+- [Chimera Securities](Chimera-Securities.md) — professional US equities trader allocation model
+- [Aarhus Trading](Aarhus-Trading.md) — wholesale energy trading
+- [Automaton Trading LLC](Automaton-Trading.md) — managed-futures CTA, not a retail challenge
+- [AXQ Capital](AXQ-Capital.md)
+- [Bastion Trading](Bastion-Trading.md) — partial verification
+- [Amber Group](Amber-Group.md) — current ownership/operating status requires confirmation
