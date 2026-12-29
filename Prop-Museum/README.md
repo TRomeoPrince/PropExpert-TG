@@ -424,3 +424,5 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Empire Funding](Empire-Funding.md) — 1-Step Evaluation and Instant Funding
 
 - [Hash Hedge](Hash-Hedge.md) — 1-Stage and 2-Stage crypto/RWA; separate US equities route
+
+- [Forex Funds Flow](Forex-Funds-Flow.md) — Instant Boost, Instant Static, 1-Step and 2-Step; incomplete schedule details flagged
