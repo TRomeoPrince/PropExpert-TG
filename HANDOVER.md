@@ -24,11 +24,11 @@
 
 ## Status
 - Pricing support added to `worker.js`: `/price Firm Name` and natural-language price questions.
-- 17 price records were inserted directly into the live D1 `museum` table and verified.
+- 22 price records were inserted directly into the live D1 `museum` table and verified.
 - New price files are also committed in GitHub and indexed in `Prop-Museum/README.md`.
 - Worker deployment succeeded; version 25 is active.
 - Price coverage is partial and should be expanded to more firms.
-- Prop Museum firm dossiers are still being expanded toward the 50-entry batch target.
+- 22 new firm/product dossiers have been added in the current batch; continue researching until the 50-entry target is reached.
 
 ## Next
 - Test `/price Core Funded`, `/price Topstep`, and a natural-language question in Telegram.
