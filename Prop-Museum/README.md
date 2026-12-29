@@ -389,3 +389,11 @@ These profiles are separate from retail evaluation/challenge providers.
 - [IC Funded](IC-Funded.md) — Professional, Accelerated, Swing and Instant models
 - [FundYourFX](FundYourFX.md) — Classic, Pro, Instant and time-boxed challenge products
 - [FOREXIVE](Forexive.md) — 1-Step, 2-Step, Instant and Access models
+
+
+## More firms checked from the original reference list
+
+- [Papaya Funding](Papaya-Funding.md) — CFD and futures; Papaya One, Two, Signature and Instant products
+- [PropXP](PropXP.md) — One Phase, Two Phase and Instant Funding; incomplete public details flagged
+- [Funded Traders Global](Funded-Traders-Global.md) — 1-Step, 2-Step and 3-Step assessments
+- [Pipstone Capital](Pipstone-Capital.md) — 1-Step and Instant Funding; 2-Step details pending official confirmation
