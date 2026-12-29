@@ -1,32 +1,20 @@
-# MyFlashFunding
+# My Flash Funding
 
-- **Category:** Retail FX/CFD prop firm brand — acquired / transitioned.
-- **Status checked:** 29 December 2026 — official site states it is now owned by Sway Funded.
-- **Official website:** https://www.myflashfunding.com/
-- **Official terms:** https://www.myflashfunding.com/terms
+- **Category:** Historical futures simulated evaluation brand
+- **Historical website:** https://myflashfunding.com/
+- **Checked:** 29 December 2026
 
-## Ownership and current status
+## Current status
+**Status: acquired by Sway Funded; purchases and trading were paused during the 2024 migration.**
 
-MyFlashFunding's official website states that the brand is now owned by Sway Funded LTD. It should therefore not be treated as an entirely independent current provider without considering the Sway Funded ownership and service transition.
+Historical industry notices reported that My Flash Funding was acquired by Sway Funded and that active accounts were to be migrated to Sway Funded. The brand should not be treated as an independent active firm without fresh official confirmation.
 
-## Last displayed programme
+## Historical programme details
+My Flash Funding offered futures evaluation accounts. Current official rule documentation could not be verified. Numerical targets, drawdown, payout and platform details are **Not stated** here.
 
-The official homepage continues to show Rapid, Regular and No Consistency two-step challenges, with account sizes from $1K to $200K.
+## Alias and duplicate handling
+Do not create a separate active dossier for My Flash Funding if account operations have migrated to Sway Funded. This file is retained as a historical record and redirect for legacy users.
 
-The visible $1K example lists:
-- Phase 1 target: 15%.
-- Phase 2 target: displayed as indefinite / not clearly specified in the captured comparison.
-- Minimum trading days: 4 per phase.
-- Daily drawdown: 5%.
-- Overall drawdown: 10%.
-- Leverage: up to 1:100.
-- Displayed fee: $15.
-- The page advertises daily payouts and up to 80% profit share.
-
-## Important limitation
-
-The visible page does not provide a complete, reliable comparison for every challenge type and account size. Its acquisition notice means current operational responsibility and account support should be confirmed with Sway Funded before any purchase.
-
-## Not stated
-
-Full current payout thresholds, payout methods, exact model-by-model fee grid, complete prohibited strategies and whether legacy MyFlashFunding customers are still serviced under unchanged terms.
+## Sources
+- https://myflashfunding.com/
+- https://propfirmmatch.com/futures/unlisted-prop-firms/my-flash-funding
