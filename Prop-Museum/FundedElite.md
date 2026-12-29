@@ -69,3 +69,25 @@ The firm advertises account sizes up to $400,000, reward splits up to 95%, and p
 - [Allowed and Prohibited Practices](https://fundedelite.com/faq/allowed-and-prohibited-practices)
 
 **Important:** FundedElite offers configurable programmes. Do not treat a general marketing claim as the numeric rulebook for a selected account; verify all parameters at checkout and in the account agreement.
+
+
+## December 2026 product update — Catalyst
+
+The current official site adds **Catalyst**, a $25,000 instant account with no evaluation. Its published progression is:
+- Starting account: $25,000.
+- Starting profit split: 80%.
+- Adjustable profit target: 5%–10% (8% default in the example).
+- First payout: within 14 days; later payouts every 7 days, according to the product page.
+- Each approved payout unlocks a new account at double the previous size: $25K → $50K → $100K → $200K → $400K → $800K → $1M.
+- Profit split increases as the account scales, reaching 95% at the $1M stage.
+- One paid reset is advertised at each earned stage.
+
+The public Catalyst page does not expose the complete daily-loss and maximum-drawdown matrix in its readable summary; those numerical limits are displayed in the dashboard/accepted product rules and are therefore **Not stated** here. Do not assume the Catalyst rules are the same as Lite or Instant Funding.
+
+The current website also shows a $5 Flash Activation entry, a configurable Lite account, Instant Funding and Free Retry products. The homepage gives inconsistent aggregate-capital figures in different sections ($300K in the step-by-step section and $400K in the hero claim); verify the selected programme's cap in checkout.
+
+**Current official references:**
+- https://fundedelite.com/challenges/catalyst
+- https://fundedelite.com/challenges/lite-account
+- https://fundedelite.com/faq/getting-started
+- https://fundedelite.com/
