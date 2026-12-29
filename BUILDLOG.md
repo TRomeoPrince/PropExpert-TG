@@ -1,0 +1,30 @@
+# Build log (Claude and ChatGPT)
+
+## Rules for any assistant working here
+1. Read this file first. After each step, add a dated entry: what changed, how it was tested, whether it was deployed, what is unfinished.
+2. `git pull` before editing. Compare the live Worker with `worker.js` before deploying, so nobody overwrites the other's work.
+3. A push does not deploy. Deploy to Worker `propexpert-tg` (D1 `propbot`) and keep existing secrets.
+4. Never commit keys or tokens. This repo is public.
+5. Say clearly if something was only tested with mocks.
+
+## Owner requirements
+Any prop firm; answers in group and private chat; simple explanations; the owner's own codes and links take priority; free where possible; owner works from a phone; no source links in answers.
+
+## How it works
+- Files: `Prop-Museum/*.md` (firms, `Price-*.md` prices), `museum/general/rules.md`. `/sync` copies them into D1 (40 per run).
+- Model order: Groq, Workers AI, Gemini, NVIDIA (NVIDIA is trial use only).
+- Web: Tavily, then Groq browser search. `/price` added by ChatGPT.
+- Codes: admin codes first; web codes only for firms with none, labelled unverified.
+- Limits: 10 questions a day per member (admin exempt).
+- Secrets: BOT_TOKEN, BOT_USERNAME, WEBHOOK_SECRET, TAVILY_API_KEY, GEMINI_API_KEY, NVIDIA_API_KEY, GROQ_API_KEY, GITHUB_TOKEN.
+
+## History
+- 27-28 Dec (Claude): first bot, web search, manual entry, group question detection, simpler explanations, follow-up memory, museum sync, gap alerts, ratings and feedback, Gemini, sync fixes.
+- 29 Dec (ChatGPT): price records, `/price`, more firm files.
+- 29 Dec (Claude): removed source links; longer memory; admin codes, links, broadcast (`/stop` opts out).
+- 29 Dec (Claude): menu buttons; Groq replaces the unused Grok code; `/firms` lists museum firms; duplicate-name fix. Mock tests only.
+
+## Open
+- Live test: buttons, `/aitest`, codes, broadcast, `/price`.
+- Verify firm and price figures against official pages; price coverage is partial.
+- Rotate keys shared in chat; replace GITHUB_TOKEN with a read-only one.

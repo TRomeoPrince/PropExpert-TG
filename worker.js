@@ -27,7 +27,7 @@ export default {
       return new Response("Forbidden", { status: 403 });
 
     const update = await request.json();
-    ctx.waitUntil((update.callback_query ? onVote(update.callback_query, env) : handle(update.message, env)).catch((e) => console.error(e.stack || e.message)));
+    ctx.waitUntil((update.callback_query ? onButton(update.callback_query, env) : handle(update.message, env)).catch((e) => console.error(e.stack || e.message)));
     return new Response("OK");
   },
 };
@@ -58,6 +58,7 @@ async function handle(msg, env) {
   const text = msg.text.trim();
   const reply = (t, rate) =>
     tg(env, "sendMessage", {
+      ...(t.startsWith("Preview:") ? { reply_markup: { inline_keyboard: [[{ text: "Send", callback_data: "m:confirm" }, { text: "Cancel", callback_data: "m:cancel" }]] } } : {}),
       ...(rate ? { reply_markup: { inline_keyboard: [[{ text: "👍", callback_data: "fb:1" }, { text: "👎", callback_data: "fb:0" }]] } } : {}),
       chat_id: msg.chat.id,
       text: t.slice(0, 4000),
@@ -65,8 +66,17 @@ async function handle(msg, env) {
       link_preview_options: { is_disabled: true },
     });
 
-  const cmd = text.match(/^\/(\w+)(?:@(\w+))?\s*([\s\S]*)$/);
+  let cmd = text.match(/^\/(\w+)(?:@(\w+))?\s*([\s\S]*)$/);
   if (cmd && cmd[2] && cmd[2].toLowerCase() !== bot) return; // meant for another bot
+  // A button asked for input: treat this message as that command's text
+  if (!cmd && msg.chat.type === "private") {
+    const pending = await getState(env, "pending:" + msg.from.id);
+    if (pending) {
+      await setState(env, "pending:" + msg.from.id, "");
+      cmd = [text, pending, undefined, text];
+    }
+  }
+  if (cmd && ["start", "help", "menu"].includes(cmd[1].toLowerCase())) return menu(env, msg);
 
   if (cmd && cmd[1].toLowerCase() === "feedback") {
     if (!cmd[3].trim()) return reply("Type your feedback after /feedback");
@@ -90,7 +100,6 @@ async function handle(msg, env) {
   let auto = false;
   if (cmd) {
     const name = cmd[1].toLowerCase();
-    if (name === "start" || name === "help") return reply(HELP);
     if (name === "firms") return reply(await listFirms(env));
     if (name === "codes") return reply(await listDeals(env));
     if (name === "price" || name === "prices") {
@@ -327,41 +336,78 @@ async function dealReply(env, topic, question) {
   if (!topic.length) return listDeals(env);
   const mine = await dealFooter(env, topic);
   if (mine) return mine.trim();
-  const found = await grok(env, "Find a currently valid discount code for the prop firm " + topic[0] + ". Question: " + question);
+  const found = await webAnswer(env, "Find a currently valid discount code for the prop firm " + topic[0] + ". Question: " + question);
   if (found) return found + "\n\n(Not one of our codes, unverified. Check at checkout.)";
   return "We don't have a code for " + topic[0] + " yet.";
 }
 
-// Grok with web and X search. Returns "" when unavailable or unsure
-async function grok(env, task) {
-  if (!env.GROK_API_KEY) return "";
+const PROMPTS = {
+  addcode: "Send: Firm | CODE | 10% off | 2027-01-31 (date optional)",
+  addlink: "Send: Firm | https://your-link",
+  delcode: "Send the firm name to remove.",
+  broadcast: "Type the message to broadcast.",
+  feedback: "Type your feedback.",
+  ask: "Type your question.",
+};
+
+async function menu(env, msg) {
+  const b = (text, id) => ({ text, callback_data: "m:" + id });
+  const rows = [[b("Ask a question", "ask")], [b("Discount codes", "codes"), b("Firms", "firms")], [b("Feedback", "feedback")]];
+  if (msg.chat.type === "private" && (await getState(env, "admin")) === String(msg.from.id))
+    rows.push([b("Add code", "addcode"), b("Add link", "addlink")], [b("My codes", "mycodes"), b("Remove code", "delcode")],
+      [b("Broadcast", "broadcast"), b("Sync museum", "sync")], [b("AI test", "aitest")]);
+  return tg(env, "sendMessage", { chat_id: msg.chat.id, text: "What would you like to do?", reply_markup: { inline_keyboard: rows } });
+}
+
+async function onButton(cb, env) {
+  if (!cb.data.startsWith("m:")) return onVote(cb, env);
+  await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
+  if (!cb.message) return;
+  const name = cb.data.slice(2);
+  const chat = cb.message.chat;
+  // In groups, typed follow-ups could come from anyone, so inputs stay in private chat
+  if (PROMPTS[name] && chat.type !== "private")
+    return tg(env, "sendMessage", { chat_id: chat.id, text: name === "ask" ? "Just type your question here." : "Message me privately for this, or use /" + name + " followed by your text." });
+  if (["addcode", "addlink", "delcode", "broadcast"].includes(name) && (await getState(env, "admin")) !== String(cb.from.id)) return;
+  await setState(env, "pending:" + cb.from.id, PROMPTS[name] ? name : "");
+  if (PROMPTS[name]) return tg(env, "sendMessage", { chat_id: chat.id, text: PROMPTS[name] });
+  return handle({ chat, from: cb.from, message_id: cb.message.message_id, text: "/" + name }, env);
+}
+
+// Groq: fast free model. With search=true it browses the web. Returns "" on any problem
+async function askGroq(env, chat, search) {
+  if (!env.GROQ_API_KEY) return "";
   try {
-    const r = await fetch("https://api.grok.com/v1/responses", {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
-      headers: { "Authorization": "Bearer " + env.GROK_API_KEY, "Content-Type": "application/json" },
+      headers: { "Authorization": "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: env.GROK_MODEL || "grok-4.3",
-        input: [
-          { role: "system", content: "Search before answering. Give only facts you found that are current. No links or source names. Under 80 words, plain text. If you find nothing reliable, reply exactly NOT_FOUND." },
-          { role: "user", content: task },
-        ],
-        tools: [{ type: "web_search" }, { type: "x_search" }],
-        max_output_tokens: 1500,
-        store: false,
+        model: env.GROQ_MODEL || "openai/gpt-oss-120b",
+        messages: chat.messages,
+        temperature: 0.2,
+        reasoning_effort: "low",
+        max_completion_tokens: search ? 3000 : 1200,
+        ...(search ? { tools: [{ type: "browser_search" }], tool_choice: "required" } : {}),
       }),
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(search ? 18000 : 7000),
     });
     if (!r.ok) {
-      console.error("Grok error " + r.status);
+      console.error("Groq error " + r.status);
       return "";
     }
-    const data = await r.json();
-    const text = (data.output || []).filter((x) => x.type === "message").flatMap((x) => x.content || []).map((c) => c.text || "").join("").trim();
-    return text.includes("NOT_FOUND") ? "" : text;
+    return (await r.json()).choices?.[0]?.message?.content?.trim() || "";
   } catch (e) {
-    console.error("Grok failed: " + e.message);
+    console.error("Groq failed: " + e.message);
     return "";
   }
+}
+
+async function webAnswer(env, task) {
+  const text = await askGroq(env, { messages: [
+    { role: "system", content: "Search before answering. Give only current facts you found. No links, citation marks or source names. Under 80 words, plain text. If nothing reliable, reply exactly NOT_FOUND." },
+    { role: "user", content: task },
+  ] }, true);
+  return text.includes("NOT_FOUND") ? "" : text.replace(/【[^】]*】/g, "").trim();
 }
 
 async function underLimit(env, userId) {
@@ -376,6 +422,8 @@ async function underLimit(env, userId) {
 
 async function listFirms(env) {
   const { results } = await env.DB.prepare("SELECT name, checked_on FROM firms ORDER BY name").all();
+  const files = (await env.DB.prepare("SELECT DISTINCT title FROM museum WHERE path NOT LIKE 'museum/general/%' ORDER BY title").all()).results;
+  if (files.length) return files.length + " firms in the museum:\n" + files.map((f) => f.title).join(", ");
   if (!results.length) return "No verified firms have been added yet.";
   return results.map((f) => "• " + f.name + " (checked " + f.checked_on + ")").join("\n");
 }
@@ -479,7 +527,7 @@ async function answer(env, question, previous) {
   const data = web.map((w) => "PAGE: " + w.title + "\nURL: " + w.url + "\n" + w.content).join("\n\n");
   const text = await ask(env, question, previous, data);
   if (!text || text.includes("NOT_FOUND")) {
-    const found = await grok(env, "Prop trading firm question: " + question);
+    const found = await webAnswer(env, "Prop trading firm question: " + question);
     if (found) return found + "\n\n(From a web search, not verified. Check before buying.)";
   }
   if (!text || text.includes("NOT_FOUND")) return "I couldn't confirm that. Please check the firm's official site. Tip: include the firm name and account type.";
@@ -606,6 +654,7 @@ async function sync(env) {
 
 // Which of these firm names does the text mention?
 function firmsIn(text, names) {
+  names = [...new Set(names)];
   const split = (t) => t.toLowerCase().match(/[a-z0-9]+/g) || [];
   const words = split(text);
   const grams = new Set();
@@ -687,11 +736,14 @@ async function testModels(env) {
   }
   const nvidia = (await askNvidia(env, chat)) ? "working" : "not working";
   const gemini = await slow;
-  return "Gemini: " + gemini + "\nCloudflare: " + workers + "\nNVIDIA: " + nvidia;
+  const groq = (await askGroq(env, chat)) ? "working" : "not working";
+  return "Groq: " + groq + "\nGemini: " + gemini + "\nCloudflare: " + workers + "\nNVIDIA: " + nvidia;
 }
 
 // Workers AI first while Gemini is timing out, then Gemini, then NVIDIA
 async function runModel(env, chat) {
+  const quick = await askGroq(env, chat);
+  if (quick) return quick;
   try {
     const main = (await env.AI.run(env.MODEL || DEFAULT_MODEL, chat)).response?.trim();
     if (main) return main;
