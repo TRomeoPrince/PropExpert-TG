@@ -397,3 +397,12 @@ These profiles are separate from retail evaluation/challenge providers.
 - [PropXP](PropXP.md) — One Phase, Two Phase and Instant Funding; incomplete public details flagged
 - [Funded Traders Global](Funded-Traders-Global.md) — 1-Step, 2-Step and 3-Step assessments
 - [Pipstone Capital](Pipstone-Capital.md) — 1-Step and Instant Funding; 2-Step details pending official confirmation
+
+
+## Latest additions from the original master list
+
+- [Doji Perps](Doji-Perps.md) — configurable 1-Step and 2-Step crypto perpetual-futures challenges
+- [EverTrader](EverTrader.md) — Transparent 2-Step, 1-Step and Instant models
+- [NEOM Funded](NEOM-Funded.md) — current v3.0 NEO NOVA, DUO, EXPRESS and ACCESS catalogue; legacy products separated
+- [Bungee Funded Perps](Bungee-Funded-Perps.md) — Turbo Lite, Turbo and custom one-step perpetual-futures tracks
+- [Cointracts](Cointracts.md) — two-phase crypto challenge; published 2025 pricing/rules clearly dated
