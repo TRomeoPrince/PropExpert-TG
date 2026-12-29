@@ -147,6 +147,14 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Exelium](Exelium.md)
 - [FTMO — Futures](FTMO-Futures.md)
 
+## Additional firms from the supplied reference list
+
+- [RebelsFunding](RebelsFunding.md)
+- [Sway Funded](Sway-Funded.md)
+- [Lark Funding](Lark-Funding.md)
+- [WeGetFunded](WeGetFunded.md)
+- [Swiss Firmup](Swiss-Firmup.md)
+
 ## Pricing records
 
 - [Core Funded prices](Price-Core-Funded.md)
