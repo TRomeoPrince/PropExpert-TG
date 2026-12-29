@@ -40,7 +40,7 @@ function tg(env, method, body) {
   });
 }
 
-const TOPIC = /price|pricing|cost|fees?|how much|cheapest|consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
+const TOPIC = /price|pricing|cost|fees?|how much|cheapest|consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|discount|coupon|promo ?code|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
 const ASKING = /\?|\b(what|how|why|which|explain|meaning|mean|anyone|help|understand|can (i|we|you)|does|do i|is it)\b/i;
 const SIMPLER = /simpl|(don.?t|do not|didn.?t|not) (really )?understand|confus|explain (again|it simply|easier)|break (it )?down|i.?m lost/i;
 // Openers that continue a recent answer even without using Telegram's reply
@@ -49,6 +49,9 @@ const MEMORY_PRIVATE_MS = 6 * 60 * 60 * 1000;
 const MEMORY_GROUP_MS = 30 * 60 * 1000;
 
 async function handle(msg, env) {
+  // Remember where broadcasts can go
+  if (msg?.chat && msg.chat.type !== "channel")
+    await env.DB.prepare("INSERT OR IGNORE INTO chats (id) VALUES (?)").bind(String(msg.chat.id)).run();
   // Skip bots and channel posts forwarded into the discussion group
   if (!msg?.text || msg.from?.is_bot || msg.is_automatic_forward) return;
   const bot = env.BOT_USERNAME.toLowerCase();
@@ -72,6 +75,8 @@ async function handle(msg, env) {
   }
   if (cmd && cmd[1].toLowerCase() === "sync" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await sync(env));
   if (cmd && cmd[1].toLowerCase() === "aitest" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await testModels(env));
+  const extra = await extraCommands(msg, cmd, env);
+  if (extra !== null) return reply(extra);
   const adminReply = await adminCommands(msg, cmd, text, env);
   if (adminReply !== null) return reply(adminReply);
 
@@ -87,7 +92,7 @@ async function handle(msg, env) {
     const name = cmd[1].toLowerCase();
     if (name === "start" || name === "help") return reply(HELP);
     if (name === "firms") return reply(await listFirms(env));
-    if (name === "codes") return reply(await listCodes(env));
+    if (name === "codes") return reply(await listDeals(env));
     if (name === "price" || name === "prices") {
       if (!cmd[3].trim()) return reply("Use: /price Firm Name\nExample: /price FTMO");
       question = "What are the current challenge and account prices for " + cmd[3].trim() + "?";
@@ -128,6 +133,10 @@ async function handle(msg, env) {
   if (!topic.length && followUp && last?.f) topic = last.f;
   const thanks = /^(thanks?( you)?|ok(ay)?|nice|great|cool)\W*$/i.test(question);
   const named = !simplify && !thanks && topic.length > 0;
+  if (!simplify && WANTS_DEAL.test(question)) {
+    await setState(env, key, JSON.stringify({ t: Date.now(), q: question, a: topic.join(", "), f: topic.slice(0, 3) }));
+    return reply(await dealReply(env, topic, question), true);
+  }
   let out = named ? "NEEDS_FIRM" : await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
   // A real general question with nothing in the museum goes to web search
   const missing = !followUp && !hits && out && !out.includes("IGNORE");
@@ -144,6 +153,7 @@ async function handle(msg, env) {
     // No buttons, and keep the earlier topic in memory
     return reply("Which firm or rule do you mean? For example: How much is the FTMO challenge?");
   }
+  if (named) out += await dealFooter(env, topic);
   // Remember the topic, not the latest follow-up words
   await setState(env, key, JSON.stringify({ t: Date.now(), q: followUp && last ? last.q : question, a: out.slice(0, 1500), f: topic.slice(0, 3) }));
   return reply(out, true);
@@ -222,6 +232,136 @@ async function explain(env, question, previous, simplify, follow, firstQuestion,
     ],
   };
   return runModel(env, chat);
+}
+
+const WANTS_DEAL = /discount|coupon|promo|\bcodes?\b|affiliate|\blink\b|sign ?up|where (can|do) i buy/i;
+const today = () => new Date().toISOString().slice(0, 10);
+
+async function extraCommands(msg, cmd, env) {
+  if (!cmd) return null;
+  const name = cmd[1].toLowerCase();
+  const arg = cmd[3].trim();
+  if (name === "stop") {
+    await env.DB.prepare("UPDATE chats SET muted = 1 WHERE id = ?").bind(String(msg.chat.id)).run();
+    return "You won't get broadcasts here any more.";
+  }
+  const admin = ["addcode", "code", "addlink", "delcode", "mycodes", "broadcast", "confirm", "cancel"];
+  if (!admin.includes(name) || msg.chat.type !== "private") return null;
+  if ((await getState(env, "admin")) !== String(msg.from.id)) return null;
+
+  if (name === "mycodes") return listDeals(env);
+  if (name === "cancel") {
+    await setState(env, "broadcast", "");
+    return "Broadcast cancelled.";
+  }
+  if (name === "broadcast") {
+    if (!arg) return "Use: /broadcast your message";
+    await setState(env, "broadcast", JSON.stringify({ text: arg, sent: [] }));
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM chats WHERE muted = 0 AND id != ?").bind(String(msg.chat.id)).first();
+    return "Preview:\n\n" + arg + "\n\nWill go to " + row.n + " chat(s). Send /confirm or /cancel.";
+  }
+  if (name === "confirm") {
+    const saved = await getState(env, "broadcast");
+    if (!saved) return "Nothing to send.";
+    const job = JSON.parse(saved);
+    const all = (await env.DB.prepare("SELECT id FROM chats WHERE muted = 0 AND id != ?").bind(String(msg.chat.id)).all()).results;
+    const todo = all.filter((c) => !job.sent.includes(c.id));
+    let ok = 0;
+    for (const c of todo.slice(0, 35)) {
+      const r = await tg(env, "sendMessage", { chat_id: Number(c.id), text: job.text });
+      if (r.ok !== false) ok++;
+      job.sent.push(c.id);
+    }
+    const left = Math.max(todo.length - 35, 0);
+    await setState(env, "broadcast", left ? JSON.stringify(job) : "");
+    return "Sent to " + ok + " chat(s)." + (left ? " " + left + " left: send /confirm again." : "");
+  }
+
+  const parts = arg.split("|").map((x) => x.trim());
+  if (!parts[0]) return "Use:\n/addcode Firm | CODE | 20% off | 2027-01-31 (date optional)\n/addlink Firm | https://link\n/delcode Firm";
+  const titles = (await env.DB.prepare("SELECT title FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results.map((r) => r.title);
+  const firm = firmsIn(parts[0], titles)[0] || parts[0];
+  if (name === "delcode") {
+    const r = await env.DB.prepare("DELETE FROM deals WHERE lower(firm) = lower(?)").bind(firm).run();
+    return r.meta.changes ? "Removed " + firm + "." : "Nothing saved for " + firm + ".";
+  }
+  if (name === "addlink") {
+    if (!/^https:\/\/\S+$/.test(parts[1] || "")) return "Use: /addlink Firm | https://your-link";
+    await env.DB.prepare("INSERT INTO deals (firm, link) VALUES (?, ?) ON CONFLICT(firm) DO UPDATE SET link = excluded.link").bind(firm, parts[1]).run();
+    return "Link saved for " + firm + ".";
+  }
+  const [, code, discount, expires] = parts;
+  if (!code || (expires && !/^\d{4}-\d{2}-\d{2}$/.test(expires))) return "Use: /addcode Firm | CODE | 20% off | 2027-01-31 (date optional)";
+  await env.DB.prepare(
+    "INSERT INTO deals (firm, code, discount, expires) VALUES (?, ?, ?, ?) ON CONFLICT(firm) DO UPDATE SET code = excluded.code, discount = excluded.discount, expires = excluded.expires"
+  ).bind(firm, code, discount || "", expires || null).run();
+  return "Code saved for " + firm + ".";
+}
+
+async function deals(env) {
+  const { results } = await env.DB.prepare("SELECT firm, code, discount, expires, link FROM deals ORDER BY firm").all();
+  // An expired code is dropped, the link stays
+  return results.map((d) => (d.expires && d.expires < today() ? { ...d, code: null } : d)).filter((d) => d.code || d.link);
+}
+
+function dealText(d) {
+  return d.firm + ":" +
+    (d.code ? "\nCode: " + d.code + (d.discount ? " (" + d.discount + ")" : "") + (d.expires ? ", until " + d.expires : "") : "") +
+    (d.link ? "\nSign up: " + d.link : "");
+}
+
+const DISCLOSURE = "\n\nAffiliate: we may earn a commission.";
+
+async function listDeals(env) {
+  const all = await deals(env);
+  return all.length ? all.map(dealText).join("\n\n") + DISCLOSURE : "No codes right now.";
+}
+
+async function dealFooter(env, topic) {
+  const mine = (await deals(env)).filter((d) => firmsIn(topic.join(" , "), [d.firm]).length);
+  return mine.length ? "\n\n" + mine.map(dealText).join("\n\n") + DISCLOSURE : "";
+}
+
+// Our own codes always win; the web is only used for firms we have nothing for
+async function dealReply(env, topic, question) {
+  if (!topic.length) return listDeals(env);
+  const mine = await dealFooter(env, topic);
+  if (mine) return mine.trim();
+  const found = await grok(env, "Find a currently valid discount code for the prop firm " + topic[0] + ". Question: " + question);
+  if (found) return found + "\n\n(Not one of our codes, unverified. Check at checkout.)";
+  return "We don't have a code for " + topic[0] + " yet.";
+}
+
+// Grok with web and X search. Returns "" when unavailable or unsure
+async function grok(env, task) {
+  if (!env.GROK_API_KEY) return "";
+  try {
+    const r = await fetch("https://api.grok.com/v1/responses", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + env.GROK_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: env.GROK_MODEL || "grok-4.3",
+        input: [
+          { role: "system", content: "Search before answering. Give only facts you found that are current. No links or source names. Under 80 words, plain text. If you find nothing reliable, reply exactly NOT_FOUND." },
+          { role: "user", content: task },
+        ],
+        tools: [{ type: "web_search" }, { type: "x_search" }],
+        max_output_tokens: 1500,
+        store: false,
+      }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!r.ok) {
+      console.error("Grok error " + r.status);
+      return "";
+    }
+    const data = await r.json();
+    const text = (data.output || []).filter((x) => x.type === "message").flatMap((x) => x.content || []).map((c) => c.text || "").join("").trim();
+    return text.includes("NOT_FOUND") ? "" : text;
+  } catch (e) {
+    console.error("Grok failed: " + e.message);
+    return "";
+  }
 }
 
 async function underLimit(env, userId) {
@@ -338,6 +478,10 @@ async function answer(env, question, previous) {
   if (!web.length) return "I couldn't find reliable information on that. Please check the firm's official site.";
   const data = web.map((w) => "PAGE: " + w.title + "\nURL: " + w.url + "\n" + w.content).join("\n\n");
   const text = await ask(env, question, previous, data);
+  if (!text || text.includes("NOT_FOUND")) {
+    const found = await grok(env, "Prop trading firm question: " + question);
+    if (found) return found + "\n\n(From a web search, not verified. Check before buying.)";
+  }
   if (!text || text.includes("NOT_FOUND")) return "I couldn't confirm that. Please check the firm's official site. Tip: include the firm name and account type.";
   return text + "\n\n(From a web search, not verified. Check before buying.)";
 }
