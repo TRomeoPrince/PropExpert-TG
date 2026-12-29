@@ -157,6 +157,9 @@ Each firm file is written from official firm website/help-centre material only. 
 
 Prices are snapshots checked on 29 December 2026. Treat promotions and checkout totals as time-sensitive; use the official source in each record for confirmation.
 
+- [The Funded Talent prices](Price-The-Funded-Talent.md)
+- [Legion Funding prices](Price-Legion-Funding.md)
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
