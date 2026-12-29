@@ -207,3 +207,16 @@ Prices are snapshots checked on 29 December 2026. Treat promotions and checkout 
 - [Axi Select](Axi-Select.md) — broker-operated allocation programme, not a paid challenge
 - [RZR Funded](RZR-Funded.md)
 - [Bitfunded](Bitfunded.md) — crypto-native simulated programme
+
+## Institutional proprietary trading firms and market makers
+
+These profiles are separate from retail evaluation/challenge providers.
+
+- [Citadel Securities](Citadel-Securities.md)
+- [Jane Street](Jane-Street.md)
+- [Jump Trading](Jump-Trading.md)
+- [Hudson River Trading (HRT)](Hudson-River-Trading.md)
+- [DRW](DRW.md)
+- [Optiver](Optiver.md)
+- [IMC Trading](IMC-Trading.md) — provisional; official profile details pending verification
+- [Susquehanna International Group (SIG)](Susquehanna-International-Group.md) — provisional; official profile details pending verification
