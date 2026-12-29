@@ -79,3 +79,33 @@ The same brand now has separate Perps and TruTik product areas. Perps rules are 
 - https://fundedfamilyone.com/funded-futures-family-is-now-funded-family-one/
 - https://fundedfamilyone.com/
 - https://intercom.help/funded-futures-family/en/
+
+
+## Additional current Futures plan detail — S2F and S2F Payday
+
+The current official plan comparison separates the two no-evaluation plans:
+
+### S2F
+- No evaluation; one-time fee; TruTik only.
+- Account sizes: $25K / $50K / $100K / $150K.
+- EOD trailing drawdown: $1,000 / $2,000 / $4,000 / $5,500.
+- Daily loss: none on $25K; $1,250 / $2,500 / $3,000 soft breach on $50K / $100K / $150K.
+- Consistency: 25%.
+- Seven trading days before payout eligibility; minimum payout $1,000.
+- Up to five S2F accounts per trader. Profit goals and payout caps depend on account size and payout number.
+
+### S2F Payday
+- No evaluation; one-time fee; $50K only.
+- EOD trailing drawdown: $2,000, locking at $50,000 once the account closes at $52,000.
+- Daily loss: $1,000 hard breach.
+- Consistency: 40%.
+- Payout eligibility: every 7 winning days of at least $200.
+- Exact current payout target and cap: follow the plan card and Help Center payout table.
+
+The official plan comparison also lists Sniper as a $25K no-evaluation Labs plan and Choice as an evaluation plan. Their complete numerical rules are not repeated here; do not infer them from S2F or S2F Payday.
+
+**Official references:**
+- https://fundedfamilyone.com/s2f-explained/
+- https://fundedfamilyone.com/plans/
+- https://fundedfamilyone.com/funded-family-one-plans-compared/
+- https://fundedfamilyone.com/funded-futures-family-rules-explained/
