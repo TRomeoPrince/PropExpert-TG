@@ -349,3 +349,12 @@ These profiles are separate from retail evaluation/challenge providers.
 
 - [Legion Funding](Legion-Funding.md)
 - [The Funded Talent](The-Funded-Talent.md)
+
+
+## Newly added from the original master-list reconciliation
+
+- [Elite Trader Funding](Elite-Trader-Funding.md) — futures; separate static, 1-Step and Direct to Funded rules
+- [NYS Markets](NYS-Markets.md) — Perps; One Rule, 1-Step, 2-Step and Instant Daily distinctions
+- [CMC Funded](CMC-Funded.md) — simulated CFD/share/crypto; Classic 2-Step and Direct 1-Step
+- [IQ Capital](IQ-Capital.md) — CFD/crypto Challenge, Rapid and Instant; public pages have plan-detail differences
+- [AIFO](AIFO.md) — separate 1-Step, 2-Step, Instant and Sprint models
