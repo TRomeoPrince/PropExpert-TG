@@ -307,3 +307,14 @@ These profiles are separate from retail evaluation/challenge providers.
 - [AXQ Capital](AXQ-Capital.md)
 - [Bastion Trading](Bastion-Trading.md) — partial verification
 - [Amber Group](Amber-Group.md) — current ownership/operating status requires confirmation
+
+## Further institutional firms in the original master list
+
+- [Ansatz Capital](Ansatz-Capital.md)
+- [ACT Group](ACT-Group.md) — environmental commodities market maker; not ACT Capital
+- [323 Trading](323-Trading.md)
+- [Arrowstreet Capital](Arrowstreet-Capital.md)
+- [Balyasny Asset Management](Balyasny-Asset-Management.md)
+- [26 Miles Capital](26-Miles-Capital.md)
+- [3Red Partners](3Red-Partners.md)
+- [D. E. Shaw](D-E-Shaw.md) — provisional profile pending deeper source verification
