@@ -406,3 +406,5 @@ These profiles are separate from retail evaluation/challenge providers.
 - [NEOM Funded](NEOM-Funded.md) — current v3.0 NEO NOVA, DUO, EXPRESS and ACCESS catalogue; legacy products separated
 - [Bungee Funded Perps](Bungee-Funded-Perps.md) — Turbo Lite, Turbo and custom one-step perpetual-futures tracks
 - [Cointracts](Cointracts.md) — two-phase crypto challenge; published 2025 pricing/rules clearly dated
+
+- [Capital Mint Markets](Capital-Mint-Markets.md)
