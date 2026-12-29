@@ -333,3 +333,10 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Day One Funded — Futures](Day-One-Funded-Futures.md)
 - [BloomFunded](BloomFunded.md) — synthetic indices only
 - [My Flash Funding](My-Flash-Funding.md) — historical brand, acquired by Sway Funded
+
+## Additional retail programmes — verified this audit
+
+- [Carrot Funding](Carrot-Funding.md) — crypto-native simulated evaluation; funded trade routing can be A-book or B-book
+- [Dominion Funding](Dominion-Funding.md)
+- [Equity Edge](Equity-Edge.md) — simulated programme; third-party caution flag recorded separately
+- [Direct Funded Trader](Direct-Funded-Trader.md) — multiple product variants and some inconsistent public terms
