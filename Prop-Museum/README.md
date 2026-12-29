@@ -408,3 +408,13 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Cointracts](Cointracts.md) — two-phase crypto challenge; published 2025 pricing/rules clearly dated
 
 - [Capital Mint Markets](Capital-Mint-Markets.md)
+
+- [HyperTicks](HyperTicks.md) — current Futures, Perps and FX/CFD product families; legacy HYPER futures marked discontinued
+
+- [Axiqon](Axiqon.md) — affiliate assessment brand; FX/CFD One-Step, Two-Step and Equities One-Step
+
+- [Funded Knight — historical/inactive](Funded-Knight.md) — archived name; closure status not confirmed by an official statement
+
+- [Funded Prime — historical/inactive](Funded-Prime.md) — archived name; do not confuse with Prime Funding
+
+- [Funded Peaks — historical/inactive](Funded-Peaks.md) — archived Munich FX/CFD firm
