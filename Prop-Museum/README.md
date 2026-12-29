@@ -250,3 +250,15 @@ These profiles are separate from retail evaluation/challenge providers.
 - [G-Research](G-Research.md)
 - [Two Sigma](Two-Sigma.md)
 - [AQR Capital Management](AQR-Capital-Management.md)
+
+## Further institutional firms from the reference list
+
+- [Chicago Trading Company (CTC)](Chicago-Trading-Company.md)
+- [Geneva Trading](Geneva-Trading.md)
+- [Mako Trading](Mako-Trading.md)
+- [Five Rings](Five-Rings.md) — official warning: does not accept money from clients or investors
+- [Radix Trading](Radix-Trading.md)
+- [Quantlab](Quantlab.md) — distinct from Quant Tekel / QT Funded
+- [Schonfeld Strategic Advisors](Schonfeld-Strategic-Advisors.md)
+- [PDT Partners](PDT-Partners.md)
+- [Aquatic Capital Management](Aquatic-Capital-Management.md)
