@@ -284,3 +284,14 @@ These profiles are separate from retail evaluation/challenge providers.
 - [All Options](All-Options.md)
 - [Algorithmic Trading Group (ATG)](Algorithmic-Trading-Group.md)
 - [Dolat Capital](Dolat-Capital.md)
+
+## Institutional firms — additional profiles
+
+- [B2C2](B2C2.md) — institutional digital-asset liquidity provider
+- [BlackEdge Capital](BlackEdge-Capital.md)
+- [Aros Commodities](Aros-Commodities.md) — wholesale energy trading
+- [Black Eagle Financial Group](Black-Eagle-Financial-Group.md) — direct real-capital model, not a simulated challenge
+- [Capital Fund Management (CFM)](Capital-Fund-Management.md)
+- [ABC arbitrage](ABC-Arbitrage.md)
+- [Arfima Trading](Arfima-Trading.md)
+- [Caladan](Caladan.md) — institutional digital-asset liquidity provider
