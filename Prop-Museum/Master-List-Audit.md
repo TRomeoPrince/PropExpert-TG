@@ -6,11 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **249 unique Markdown records**:
+The Museum index currently links **250 unique Markdown records**:
 - **227 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
+- **1 master-list audit guide**
 
-The directory contains 252 Markdown files, including this README and two non-dossier support/index files. Every Markdown dossier is indexed. The Cloudflare D1 `museum` table contains 251 unique records (all Markdown files except the README), with no duplicate paths. The D1 SHA values were compared against the GitHub repository tree; all 251 stored records match the current GitHub blob SHA.
+The directory contains 253 Markdown files. The README links 250 unique targets; the remaining files are the README and two support/index files. Every firm and price dossier is indexed. The Cloudflare D1 `museum` table contains 252 unique records (all Markdown files except the README), with no duplicate paths. The D1 SHA values were compared against the GitHub repository tree; all 252 stored records match the current GitHub blob SHA.
 
 ## Duplicate and alias handling
 
