@@ -358,3 +358,12 @@ These profiles are separate from retail evaluation/challenge providers.
 - [CMC Funded](CMC-Funded.md) — simulated CFD/share/crypto; Classic 2-Step and Direct 1-Step
 - [IQ Capital](IQ-Capital.md) — CFD/crypto Challenge, Rapid and Instant; public pages have plan-detail differences
 - [AIFO](AIFO.md) — separate 1-Step, 2-Step, Instant and Sprint models
+
+
+## More firms added during original-list reconciliation
+
+- [BullRush Prop](BullRush-Prop.md) — separate FX/CFD, crypto, futures and equities rules
+- [Clickfunded](Clickfunded.md) — simulated FX/CFD; Next-Gen 1-Step example and other advertised routes
+- [BestProp4U](BestProp4U.md) — multi-market, multi-model programme; plan rules kept separate
+- [CK Propfirm](CK-Propfirm.md) — 2-Step, 1-Step and Instant Funding models
+- [Pipcy](Pipcy.md) — Classic and Pips Mastery products
