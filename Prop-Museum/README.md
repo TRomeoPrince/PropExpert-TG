@@ -344,3 +344,8 @@ These profiles are separate from retail evaluation/challenge providers.
 ## Audit and data-integrity guide
 
 - [Master List Audit](Master-List-Audit.md) — alias handling, institutional/retail classification, unresolved verification and repository/database integrity.
+
+## Firm profiles linked from price records
+
+- [Legion Funding](Legion-Funding.md)
+- [The Funded Talent](The-Funded-Talent.md)
