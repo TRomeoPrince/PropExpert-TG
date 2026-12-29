@@ -340,3 +340,7 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Dominion Funding](Dominion-Funding.md)
 - [Equity Edge](Equity-Edge.md) — simulated programme; third-party caution flag recorded separately
 - [Direct Funded Trader](Direct-Funded-Trader.md) — multiple product variants and some inconsistent public terms
+
+## Audit and data-integrity guide
+
+- [Master List Audit](Master-List-Audit.md) — alias handling, institutional/retail classification, unresolved verification and repository/database integrity.
