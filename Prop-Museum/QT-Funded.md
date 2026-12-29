@@ -2,8 +2,12 @@
 
 - **Category:** Forex/CFD simulated prop evaluation.
 - **Official sources:** [QT Funded FAQ](https://qtfunded.quanttekel.com/faq.html) · [Performance Fee Policy](https://support.qtfunded.com/support/articles/5613700809887-performance-fee-policy) · [Terms and conditions](https://qtfunded.quanttekel.com/terms.html)
-- **Checked:** 2026-12-28
+- **Checked:** 2026-12-29
 - **Provider / account nature:** QT Funded is the CFD programme operated under Quant Tekel. Evaluation and funded accounts are simulated; performance fees are paid by QT from its own funds, not from a live trading account allocated to the trader. The programme fee is a service fee, not a deposit or investment.
+
+## Brand and directory clarification
+
+Quant Tekel's current website directs visitors seeking proprietary trading evaluations to the QT Funded platform. The Quant Tekel shop page explicitly says it does not offer prop-trading evaluations there and identifies qtfunded.com as the home for its prop-trading operations. Accordingly, **Quant Tekel and QT Funded are treated as one programme/brand family here**, not as two separate retail firms. QT Funded is the canonical rules dossier.
 
 ## Programme comparison
 
