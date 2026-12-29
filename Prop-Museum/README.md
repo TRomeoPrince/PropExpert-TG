@@ -374,3 +374,11 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Funded Family One](Funded-Family-One.md) — formerly Funded Futures Family; futures plans documented separately
 - [Bridge Funded](Bridge-Funded.md) — 1-Step, 2-Step and other advertised routes
 - [FundedCobra](Funded-Cobra.md) — Cobra Easy, Cobra Daily, King Cobra and Venom 2.0 instant models
+
+
+## Additional firms added from the original list
+
+- [Tiaris](Tiaris.md) — Vellouris product; One-Step, Two-Step and Bootcamp kept distinct
+- [Vanta Trading](Vanta-Trading.md) — Classic, Grow/Pro progression and Instant Funded
+- [Sure Leverage Funding](Sure-Leverage-Funding.md) — Instant Zero, Static, 1-Step, 2-Step and EA Challenge
+- [Traders Launch](Traders-Launch.md) — Premium Futures, Legacy NYC, Static Futures and Crypto
