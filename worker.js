@@ -68,6 +68,11 @@ async function handle(msg, env) {
 
   let cmd = text.match(/^\/(\w+)(?:@(\w+))?\s*([\s\S]*)$/);
   if (cmd && cmd[2] && cmd[2].toLowerCase() !== bot) return; // meant for another bot
+  if (!cmd && msg.chat.type === "private" && Object.hasOwn(KEYS, text)) {
+    const name = await pressKey(env, msg, KEYS[text]);
+    if (name === true) return;
+    cmd = [text, name, undefined, ""];
+  }
   // A button asked for input: treat this message as that command's text
   if (!cmd && msg.chat.type === "private") {
     const pending = await getState(env, "pending:" + msg.from.id);
@@ -350,7 +355,45 @@ const PROMPTS = {
   ask: "Type your question.",
 };
 
+// Keyboard buttons under the message box (private chats). Label -> command
+const KEYS = {
+  "❓ Ask": "ask", "🏷 Discount codes": "codes", "🏢 Firms": "firms", "💬 Feedback": "feedback",
+  "🛠 Admin": "panel", "⬅️ Back": "menu",
+  "➕ Add code": "addcode", "🔗 Add link": "addlink", "📋 My codes": "mycodes", "🗑 Remove code": "delcode",
+  "📣 Broadcast": "broadcast", "🔄 Sync museum": "sync", "🤖 AI test": "aitest",
+};
+const ADMIN_ONLY = ["panel", "addcode", "addlink", "delcode", "broadcast", "mycodes", "sync", "aitest"];
+
+function keyboard(env, chatId, text, rows) {
+  return tg(env, "sendMessage", {
+    chat_id: chatId, text,
+    reply_markup: { keyboard: rows.map((r) => r.map((t) => ({ text: t }))), resize_keyboard: true, is_persistent: true },
+  });
+}
+
+// Returns true when the button press is fully handled, otherwise the command to run
+async function pressKey(env, msg, name) {
+  const admin = (await getState(env, "admin")) === String(msg.from.id);
+  await setState(env, "pending:" + msg.from.id, "");
+  if (ADMIN_ONLY.includes(name) && !admin) return true;
+  if (name === "panel") {
+    await keyboard(env, msg.chat.id, "Admin panel", [["➕ Add code", "🔗 Add link"], ["📋 My codes", "🗑 Remove code"], ["📣 Broadcast", "🔄 Sync museum"], ["🤖 AI test", "⬅️ Back"]]);
+    return true;
+  }
+  if (PROMPTS[name]) {
+    await setState(env, "pending:" + msg.from.id, name);
+    await tg(env, "sendMessage", { chat_id: msg.chat.id, text: PROMPTS[name] });
+    return true;
+  }
+  return name;
+}
+
 async function menu(env, msg) {
+  if (msg.chat.type === "private") {
+    const rows = [["❓ Ask", "🏷 Discount codes"], ["🏢 Firms", "💬 Feedback"]];
+    if ((await getState(env, "admin")) === String(msg.from.id)) rows.push(["🛠 Admin"]);
+    return keyboard(env, msg.chat.id, "Choose an option below.", rows);
+  }
   const b = (text, id) => ({ text, callback_data: "m:" + id });
   const rows = [[b("Ask a question", "ask")], [b("Discount codes", "codes"), b("Firms", "firms")], [b("Feedback", "feedback")]];
   if (msg.chat.type === "private" && (await getState(env, "admin")) === String(msg.from.id))
