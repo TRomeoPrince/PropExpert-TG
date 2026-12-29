@@ -418,3 +418,9 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Funded Prime — historical/inactive](Funded-Prime.md) — archived name; do not confuse with Prime Funding
 
 - [Funded Peaks — historical/inactive](Funded-Peaks.md) — archived Munich FX/CFD firm
+
+- [Eightcap Challenges](Eightcap-Challenges.md) — One Phase, Two Phase and short-session Day Trader Challenges
+
+- [Empire Funding](Empire-Funding.md) — 1-Step Evaluation and Instant Funding
+
+- [Hash Hedge](Hash-Hedge.md) — 1-Stage and 2-Stage crypto/RWA; separate US equities route
