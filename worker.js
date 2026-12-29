@@ -551,7 +551,11 @@ function setState(env, key, value) {
 
 async function answer(env, question, previous) {
   const { results } = await env.DB.prepare("SELECT name, facts, source_url, checked_on, affiliate FROM firms WHERE facts != ''").all();
-  const files = (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results;
+  // Only load the files of firms that were mentioned
+  const titles = (await env.DB.prepare("SELECT DISTINCT title FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results;
+  const wanted = firmsIn(question + " " + (previous || ""), titles.map((t) => t.title)).slice(0, 3);
+  const files = wanted.length ? (await env.DB.prepare("SELECT path, title, body FROM museum WHERE path NOT LIKE 'museum/general/%' AND title IN (?, ?, ?)")
+    .bind(wanted[0], wanted[1] || "", wanted[2] || "").all()).results : [];
   for (const f of files)
     results.push({ name: f.title, facts: f.body, affiliate: 0, checked_on: (f.body.match(/Checked:\**\s*(\d{4}-\d{2}-\d{2})/i) || [])[1] || "see file", source_url: "https://github.com/" + REPO + "/blob/main/" + f.path });
   const context = (question + " " + (previous || "")).toLowerCase();
