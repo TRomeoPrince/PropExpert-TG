@@ -25,6 +25,7 @@ Any prop firm; answers in group and private chat; simple explanations; the owner
 - 29 Dec (Claude): menu buttons; Groq replaces the unused Grok code; `/firms` lists museum firms; duplicate-name fix. Mock tests only.
 
 - 29 Dec (Claude): keyboard buttons in private chat with an admin panel; groups keep inline menu. Mock tests only; deployed.
+- 29 Dec (Claude): answers now load only the mentioned firms' files (museum is large). Mock tests; deployed.
 
 ## Open
 - Live test: buttons, `/aitest`, codes, broadcast, `/price`.
