@@ -1,17 +1,19 @@
 # IMC Trading
 
-- **Category:** Institutional trading firm and market maker
-- **Official website:** https://www.imc.com/
+- **Category:** Institutional research-driven proprietary trading firm and market maker
+- **Official profile:** https://www.imc.com/us/who-we-are
+- **What we do:** https://www.imc.com/us/what-we-do
 - **Checked:** 29 December 2026
 
 ## Business profile
-IMC is included in the user's institutional trading-firm reference list. A current, directly accessible official corporate page was not retrieved in this research pass, so detailed business activities, asset-class coverage and legal-entity information are **Not stated** in this dossier.
+IMC describes itself as a global quantitative trading firm founded in 1989. It combines research, technology and trading to provide liquidity across global financial markets.
+
+## Markets and technology
+The firm's official materials describe continuous quoting across asset classes on more than 120 trading venues. Its teams develop quantitative models, machine-learning systems and in-house trading technology, with activity across futures, options, equities and ETFs.
 
 ## Retail prop-firm status
-No official evidence of a retail paid challenge or public retail-funded-account programme was verified in this pass. Do not treat IMC's institutional trading activity as a retail prop-firm offering.
+IMC is not a retail pay-to-enter challenge provider in the cited official materials. No public retail evaluation fees, drawdown rules or retail profit split are stated.
 
-## Research status
-**Provisional profile:** official source verification is still required before adding operational details.
-
-## Source
-- https://www.imc.com/
+## Sources
+- https://www.imc.com/us/who-we-are
+- https://www.imc.com/us/what-we-do
