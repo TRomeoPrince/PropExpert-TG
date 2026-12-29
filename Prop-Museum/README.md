@@ -262,3 +262,14 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Schonfeld Strategic Advisors](Schonfeld-Strategic-Advisors.md)
 - [PDT Partners](PDT-Partners.md)
 - [Aquatic Capital Management](Aquatic-Capital-Management.md)
+
+## Further institutional investment and quantitative firms
+
+- [Squarepoint Capital](Squarepoint-Capital.md)
+- [Millennium Management](Millennium-Management.md)
+- [Point72](Point72.md)
+- [Da Vinci Trading](Da-Vinci-Trading.md)
+- [Tanius Technology](Tanius-Technology.md)
+- [Qube Research & Technologies](Qube-Research-Technologies.md)
+- [TGS Management](TGS-Management.md)
+- [Vatic Labs](Vatic-Labs.md)
