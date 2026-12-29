@@ -135,6 +135,18 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Vest Markets](Vest-Markets.md)
 - [Top One Futures](Top-One-Futures.md)
 
+## Newly added programme dossiers
+
+- [Aquorex](Aquorex.md)
+- [Shark Futures](Shark-Futures.md)
+- [The TradeMakers — Futures](The-TradeMakers-Futures.md)
+- [The TradeMakers — Stocks and Equities](The-TradeMakers-Stocks.md)
+- [Futureify](Futureify.md)
+- [TEFS](TEFS.md)
+- [SizeProp](SizeProp.md)
+- [Exelium](Exelium.md)
+- [FTMO — Futures](FTMO-Futures.md)
+
 ## Pricing records
 
 - [Core Funded prices](Price-Core-Funded.md)
