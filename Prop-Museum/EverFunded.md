@@ -1,28 +1,68 @@
 # EverFunded
 
-- **Category:** Retail simulated prop-trading evaluations
-- **Official website:** https://everfunded.com/
-- **Official information:** https://everfunded.com/about
-- **Risk disclosure:** https://www.everfunded.com/legal/risk-disclosure
-- **Checked:** 29 December 2026
+**Firm:** EverFunded Ltd. (Saint Lucia)  
+**Reference:** Official EverFunded Trading Rules, Challenges, Terms and FAQ  
+**Date checked:** 29 December 2026  
+**Category:** Retail simulated FX/CFD prop evaluation and reward programme
 
-## Operating model
-EverFunded describes its product as simulated trading evaluations using virtual funds. Its legal risk disclosure is particularly important: the brand name does not mean a trader receives real trading capital, a live account, employment or an unconditional right to payment. Read the terms and risk disclosure alongside marketing pages before purchasing.
+## Programme range
 
-## Products and published information
-The official website describes:
-- Simulated evaluation accounts and an Instant account.
-- Account sizes advertised from $10,000 to $200,000 on its how-it-works page.
-- An 80% base profit split, with a paid add-on potentially raising the split to 100%.
-- No evaluation time limit, according to its product overview.
-- A published 24-hour processing service-level statement, subject to manual-review exceptions.
+EverFunded lists 2-Step, 1-Step, Flash and Instant. The firm describes every account as simulated; no real financial instruments are bought or sold and no orders are routed to live markets. A reward is conditional and governed by the Funded Account Agreement; purchasing or passing does not guarantee a reward.
 
-The official overview describes evaluation objectives including profit target, maximum daily loss, maximum loss and minimum days. Exact thresholds differ by model and should be taken from the live plan selector and contractual terms; they are **not stated here** rather than inferred.
+## Evaluation rules
 
-## Critical legal qualification
-EverFunded's risk disclosure says its services are simulated demo evaluations, virtual funds have no monetary value, and passing an evaluation does not itself entitle a participant to a live account, real capital or payment. Treat the marketing description of rewards and the binding legal terms as separate evidence and review both.
+| Parameter | 2-Step | 1-Step | Flash |
+|---|---:|---:|---:|
+| Evaluation phases | 2 | 1 | 1 |
+| Profit target | 8% then 5% | 10% | 2% |
+| Daily loss | 5% | 3% | 3% |
+| Overall loss | 10% static | 6% static | 5% static |
+| Minimum trading days per phase | 3 | 3 | 0 |
+| Evaluation time limit | None | None | None |
+| FX leverage | 1:100 | 1:30 | 1:30 |
+| Evaluation consistency | None | None | None |
 
-## Sources
+Instant has no evaluation phase.
+
+## Funded-stage rules
+
+| Parameter | 2-Step | 1-Step | Flash | Instant |
+|---|---:|---:|---:|---:|
+| Daily loss | 5% | 3% | 3% | 3% |
+| Overall loss | 10% static | 6% static | 5% trailing | 6% trailing |
+| Trailing floor locks at starting balance after | N/A | N/A | +5% | +6% |
+| FX leverage | 1:50 | 1:30 | 1:30 | 1:30 |
+| Base profit split | 80% | 80% | 80% | 80% |
+| Best-day cap at payout | 35% | 35% | 20% | 25% |
+| First payout timing | At least 14 days | At least 14 days | At least 14 days | At least 14 days |
+| Ongoing payout interval | At least 14 days | At least 14 days | At least 14 days | At least 14 days |
+| Recurring profit gate | No fixed % gate | No fixed % gate | No fixed % gate | +4% per cycle |
+
+- An optional paid profit-split add-on can raise the split to 100%; availability differs by model. On Flash it is available only at funded activation.
+- Scaling is available on eligible 2-Step and 1-Step accounts, subject to the firm's conditions. It is not included on Flash or Instant.
+- Fourth-payout fee refund is listed for 2-Step and 1-Step, not Flash or Instant.
+- Payout processing advertises a 24-hour service level, with manual-review exceptions.
+
+## Trading conditions
+
+- Evaluation trading around news is unrestricted.
+- Once funded, holding through high-impact news is allowed, but profit from trades opened or closed within three minutes either side of a high-impact release is excluded from payout, subject to the stated exception for positions opened well before the window and closed by pre-set SL/TP.
+- Evaluation accounts may hold over weekends. Funded accounts are automatically flattened at Friday market close; crypto is unaffected.
+- No evaluation consistency rule; funded best-day payout gates apply as shown above.
+- Daily loss reference uses the equity snapshot at 00:00 server time.
+
+## Eligibility and legal status
+
+The Terms identify EverFunded Ltd., registered in Saint Lucia. The Terms list restricted jurisdictions, including Kenya and other countries; users must check the current eligibility list before purchasing. The firm's terms emphasise that accounts are simulated and rewards are conditional, not an entitlement to live capital or employment.
+
+## Not stated / verify
+
+The exact price depends on account size and any checkout offer. Full prohibited-strategy definitions, add-on prices, payout documentation and all instrument-specific leverage limits should be checked in the current rules and Terms.
+
+## Official sources
+
+- https://everfunded.com/trading-rules
+- https://everfunded.com/challenges
+- https://everfunded.com/terms
+- https://everfunded.com/faq/what-is-everfunded
 - https://everfunded.com/about
-- https://everfunded.com/how-it-works
-- https://www.everfunded.com/legal/risk-disclosure
