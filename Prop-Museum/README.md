@@ -220,3 +220,13 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Optiver](Optiver.md)
 - [IMC Trading](IMC-Trading.md) — provisional; official profile details pending verification
 - [Susquehanna International Group (SIG)](Susquehanna-International-Group.md) — provisional; official profile details pending verification
+
+## Further audited retail programmes and historical status records
+
+- [100X Club](100X-Club.md) — separate CFD and perpetuals programmes
+- [Velotrade](Velotrade.md)
+- [Blue Guardian Futures](Blue-Guardian-Futures.md) — separate from Blue Guardian FX/CFD
+- [Legends Trading](Legends-Trading.md)
+- [WSFunded / Wall Street Funded](WSFunded.md) — partially verified; numerical rules pending official confirmation
+- [DNA Funded](DNA-Funded.md) — historical record; apparently inactive/unavailable, no official closure notice verified
+- [Take Profit Trader](Take-Profit-Trader.md)
