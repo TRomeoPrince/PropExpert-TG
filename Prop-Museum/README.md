@@ -197,3 +197,13 @@ Prices are snapshots checked on 29 December 2026. Treat promotions and checkout 
 - Use **Not stated** when the official source does not provide a requested detail.
 - Do not include discount codes.
 - Treat account rules as time-sensitive; retain the source links so each entry can be rechecked.
+
+## Additional audited programmes
+
+- [Finotive Funding](Finotive-Funding.md)
+- [BEM Funding](BEM-Funding.md)
+- [EverFunded](EverFunded.md)
+- [Tradeify FX](Tradeify-FX.md) — separate from Tradeify Futures and Tradeify Perps
+- [Axi Select](Axi-Select.md) — broker-operated allocation programme, not a paid challenge
+- [RZR Funded](RZR-Funded.md)
+- [Bitfunded](Bitfunded.md) — crypto-native simulated programme
