@@ -135,6 +135,28 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Vest Markets](Vest-Markets.md)
 - [Top One Futures](Top-One-Futures.md)
 
+## Pricing records
+
+- [Core Funded prices](Price-Core-Funded.md)
+- [Goat Funded Trader prices](Price-Goat-Funded-Trader.md)
+- [Stampede prices](Price-Stampede.md)
+- [Upcomers prices](Price-Upcomers.md)
+- [Fintokei prices](Price-Fintokei.md)
+- [Topstep prices](Price-Topstep.md)
+- [Tradeify prices](Price-Tradeify.md)
+- [Take Profit Trader prices](Price-Take-Profit-Trader.md)
+- [ThinkCapital prices](Price-ThinkCapital.md)
+- [Funded Trading Plus prices](Price-Funded-Trading-Plus.md)
+- [Blue Guardian prices](Price-Blue-Guardian.md)
+- [FunderPro prices](Price-FunderPro.md)
+- [OneFunded prices](Price-OneFunded.md)
+- [SabioTrade prices](Price-SabioTrade.md)
+- [For Traders prices](Price-For-Traders.md)
+- [Alpha Capital Group prices](Price-Alpha-Capital-Group.md)
+- [FXIFY prices](Price-FXIFY.md)
+
+Prices are snapshots checked on 29 December 2026. Treat promotions and checkout totals as time-sensitive; use the official source in each record for confirmation.
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
