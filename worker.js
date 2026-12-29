@@ -324,16 +324,14 @@ function dealText(d) {
     (d.link ? "\nSign up: " + d.link : "");
 }
 
-const DISCLOSURE = "\n\nAffiliate: we may earn a commission.";
-
 async function listDeals(env) {
   const all = await deals(env);
-  return all.length ? all.map(dealText).join("\n\n") + DISCLOSURE : "No codes right now.";
+  return all.length ? all.map(dealText).join("\n\n") : "No codes right now.";
 }
 
 async function dealFooter(env, topic) {
   const mine = (await deals(env)).filter((d) => firmsIn(topic.join(" , "), [d.firm]).length);
-  return mine.length ? "\n\n" + mine.map(dealText).join("\n\n") + DISCLOSURE : "";
+  return mine.length ? "\n\n" + mine.map(dealText).join("\n\n") : "";
 }
 
 // Our own codes always win; the web is only used for firms we have nothing for
@@ -480,7 +478,6 @@ async function listCodes(env) {
   const lines = results.map((f) =>
     "• " + f.name + ": " + f.code + " (" + f.discount + ")" + (f.code_expires ? ", until " + f.code_expires : "") + (f.affiliate ? " *" : "")
   );
-  if (results.some((f) => f.affiliate)) lines.push("\n* Affiliate code: we may earn a commission.");
   return lines.join("\n");
 }
 
