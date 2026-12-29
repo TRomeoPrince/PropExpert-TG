@@ -44,8 +44,9 @@ const TOPIC = /consistency|draw ?down|payout|prop ?firm|funded|evaluation|challe
 const ASKING = /\?|\b(what|how|why|which|explain|meaning|mean|anyone|help|understand|can (i|we|you)|does|do i|is it)\b/i;
 const SIMPLER = /simpl|(don.?t|do not|didn.?t|not) (really )?understand|confus|explain (again|it simply|easier)|break (it )?down|i.?m lost/i;
 // Openers that continue a recent answer even without using Telegram's reply
-const FOLLOW = /^(so|and|but|then|what about|why|how about|explain|give|simpl\w*|i (don.?t|still))\b/i;
-const MEMORY_MS = 10 * 60 * 1000;
+const FOLLOW = /^(so|and|but|then|what about|why|how (about|much|many|long)|tell me more|explain|give|simpl\w*|i (don.?t|still))\b/i;
+const MEMORY_PRIVATE_MS = 6 * 60 * 60 * 1000;
+const MEMORY_GROUP_MS = 30 * 60 * 1000;
 
 async function handle(msg, env) {
   // Skip bots and channel posts forwarded into the discussion group
@@ -78,7 +79,7 @@ async function handle(msg, env) {
   const key = "last:" + msg.chat.id + ":" + msg.from.id;
   const saved = await getState(env, key);
   let last = saved ? JSON.parse(saved) : null;
-  if (last && Date.now() - last.t > MEMORY_MS) last = null;
+  if (last && Date.now() - last.t > (msg.chat.type === "private" ? MEMORY_PRIVATE_MS : MEMORY_GROUP_MS)) last = null;
   const follow = !!last && !cmd && !msg.reply_to_message?.from && (msg.chat.type === "private" || FOLLOW.test(text));
   let question;
   let auto = false;
@@ -116,13 +117,20 @@ async function handle(msg, env) {
   const hits = await museum(env, question);
   // A firm we hold files on always goes to those files
   const known = (await env.DB.prepare("SELECT title AS n FROM museum WHERE path NOT LIKE 'museum/general/%' UNION SELECT name AS n FROM firms WHERE facts != ''").all()).results;
-  const named = !simplify && firmsIn(question, known.map((k) => k.n)).length > 0;
+  const names = known.map((k) => k.n);
+  const asked = firmsIn(question, names);
+  // A follow-up that names no firm is still about the firm we were discussing
+  let topic = asked;
+  if (!topic.length && followUp) topic = firmsIn(previous, names);
+  if (!topic.length && followUp && last?.f) topic = last.f;
+  const thanks = /^(thanks?( you)?|ok(ay)?|nice|great|cool)\W*$/i.test(question);
+  const named = !simplify && !thanks && topic.length > 0;
   let out = named ? "NEEDS_FIRM" : await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
   // A real general question with nothing in the museum goes to web search
   const missing = !followUp && !hits && out && !out.includes("IGNORE");
   if (out.includes("NEEDS_FIRM") || missing) {
     const general = out.includes("NEEDS_FIRM") ? "" : out;
-    out = await answer(env, question, previous);
+    out = await answer(env, named && !asked.length ? question + " (" + topic.join(", ") + ")" : question, previous);
     const failed = out.startsWith("I couldn't");
     if (failed || out.includes("From a web search"))
       await tellAdmin(env, "Not in the museum:\n" + question + (failed ? "\n(Web search found nothing reliable either.)" : "\n(Answered from web search.)"));
@@ -130,10 +138,11 @@ async function handle(msg, env) {
     else if (failed && auto) return;
   } else if (!out || out.includes("IGNORE")) {
     if (auto || followUp) return;
-    out = "I can help with prop firm questions. Try asking about a rule or a firm.";
+    // No buttons, and keep the earlier topic in memory
+    return reply("Which firm or rule do you mean? For example: How much is the FTMO challenge?");
   }
   // Remember the topic, not the latest follow-up words
-  await setState(env, key, JSON.stringify({ t: Date.now(), q: followUp && last ? last.q : question, a: out.slice(0, 1500) }));
+  await setState(env, key, JSON.stringify({ t: Date.now(), q: followUp && last ? last.q : question, a: out.slice(0, 1500), f: topic.slice(0, 3) }));
   return reply(out, true);
 }
 
