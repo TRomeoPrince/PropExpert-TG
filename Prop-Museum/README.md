@@ -273,3 +273,14 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Qube Research & Technologies](Qube-Research-Technologies.md)
 - [TGS Management](TGS-Management.md)
 - [Vatic Labs](Vatic-Labs.md)
+
+## Institutional firms — further additions
+
+- [AlphaGrep](AlphaGrep.md)
+- [Graviton Research Capital](Graviton-Research-Capital.md)
+- [Quadeye](Quadeye.md)
+- [Eqvilent](Eqvilent.md)
+- [Barak Capital](Barak-Capital.md)
+- [All Options](All-Options.md)
+- [Algorithmic Trading Group (ATG)](Algorithmic-Trading-Group.md)
+- [Dolat Capital](Dolat-Capital.md)
