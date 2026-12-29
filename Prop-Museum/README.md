@@ -240,3 +240,13 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Maven Securities](Maven-Securities.md) — distinct from retail Maven Trading
 - [Headlands Technologies](Headlands-Technologies.md)
 - [XTX Markets](XTX-Markets.md) — official warning: no retail investor products or XTX-branded crypto offers
+
+## Additional institutional quantitative firms and market makers
+
+- [Tower Research Capital](Tower-Research-Capital.md)
+- [Virtu Financial](Virtu-Financial.md)
+- [TransMarket Group](TransMarket-Group.md)
+- [DV Trading](DV-Trading.md)
+- [G-Research](G-Research.md)
+- [Two Sigma](Two-Sigma.md)
+- [AQR Capital Management](AQR-Capital-Management.md)
