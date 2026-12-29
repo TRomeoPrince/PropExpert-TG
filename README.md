@@ -6,7 +6,7 @@ Telegram bot (@EFSPropBot) that answers prop firm questions for Elite Funded Soc
 - Answers likely prop firm questions in the group, tagged or not
 - Explains common rules simply and handles follow-ups
 - Uses saved firm rules first, then web search (labelled unverified)
-- `/ask`, `/firms`, `/codes`
+- `/ask`, `/price Firm`, `/firms`, `/codes`
 - Admin (private chat): `/addfirm Name | link`, paste text, `/done`; `/code`; `/delfirm`
 
 ## Setup
