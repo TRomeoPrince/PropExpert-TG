@@ -67,3 +67,15 @@ The public plan lineup changes frequently and plan options/add-ons affect rules.
 - https://fundedfamilyone.com/funded-futures-family-rules-explained/
 - https://fundedfamilyone.com/funded-family-one-plans-compared/
 - https://fundedfamilyone.com/terms-and-conditions/
+
+
+## Catalogue update — December 2026
+
+The official brand update confirms that Futures now has seven plan names across Core and Labs: Velocity, Prime, Premier+, S2F, S2F Payday, Choice and Sniper. S2F Accelerate has been retired and replaced by S2F. Choice is open to all traders; the firm described the Labs group as invite-only when it launched, but later opened Choice. This dossier's numerical sections above remain specific to the Futures plans they describe; full terms for S2F Payday, Choice and Sniper must be checked in their current Help Center articles rather than inferred from Prime, Premier+ or Velocity.
+
+The same brand now has separate Perps and TruTik product areas. Perps rules are not covered by the Futures figures above. TruTik is the firm's in-house platform and is not itself a separate prop challenge.
+
+**Current official references:**
+- https://fundedfamilyone.com/funded-futures-family-is-now-funded-family-one/
+- https://fundedfamilyone.com/
+- https://intercom.help/funded-futures-family/en/
