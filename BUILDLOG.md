@@ -26,6 +26,7 @@ Any prop firm; answers in group and private chat; simple explanations; the owner
 
 - 29 Dec (Claude): keyboard buttons in private chat with an admin panel; groups keep inline menu. Mock tests only; deployed.
 - 29 Dec (Claude): answers now load only the mentioned firms' files (museum is large). Mock tests; deployed.
+- 30 Dec (Claude): fuller trailing drawdown entry in museum/general/rules.md (needs /sync).
 - 29 Dec (ChatGPT): added four affiliate deal entries directly to live D1 `propbot`: Moneta Funded (both supplied coupons and tracking link), Blue Guardian (40%, `PrinceR`), NextLevel Funded (60%, `PRINCE`), and Eightcap (`PRINCE10`). Verified all four rows with a read-back query. No Worker code change or redeploy needed; Telegram `/codes` response not independently tested.
 
 ## Open

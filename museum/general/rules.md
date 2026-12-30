@@ -15,7 +15,8 @@ The lowest your account may go overall. A static 10% on $10,000 means never belo
 
 ## Trailing drawdown
 Keywords: trailing
-A loss floor that rises as the account makes new highs and does not move back down. Some firms stop it at the starting balance.
+A loss floor that follows your highest point up and never moves back down. Example: $10,000 account with $1,000 trailing drawdown. The floor starts at $9,000. You grow to $10,600, so the floor moves to $9,600. You then fall to $10,000: the floor stays at $9,600, leaving only $400 of room. Touching $9,600 breaks the account.
+Two types: intraday trailing follows your highest equity, including open profit you have not closed; end-of-day trailing moves only with your closing balance. Some firms stop the floor at the starting balance. Tip: check which type your account uses, and do not let a large open profit slip back.
 
 ## Profit target
 Keywords: profit target, target
