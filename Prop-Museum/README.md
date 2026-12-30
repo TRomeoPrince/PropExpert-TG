@@ -544,6 +544,11 @@ Short forms are recorded as explicit aliases, not separate firm records.
 
 - [TradeXProp](TradeXProp.md) — Forex X-1/X-2, Crypto X-1/X-2 and Instant Funded X. Programme-specific consistency, static/trailing drawdown and payout cycles are separated; fee tables are dated snapshots.
 
+## Additional firms verified — 30 December 2026
+
+- [FirewoodFunded](FirewoodFunded.md) — Instant, One-Step and Two-Step; simulated accounts, UTC equity drawdown framework, weekly payout rules and detailed trading restrictions.
+- [DojoTraders](DojoTraders.md) — CFD, Futures, Crypto and US Equities; six product routes, distinct contracting entity, product-specific automated-trading rules and payout structure.
+
 
 ## Additional retail prop firm added — 30 December 2026
 
