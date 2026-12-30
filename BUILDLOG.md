@@ -29,6 +29,7 @@ Any prop firm; answers in group and private chat; simple explanations; the owner
 - 30 Dec (Claude): fuller trailing drawdown entry in museum/general/rules.md (needs /sync).
 - 30 Dec (Claude): passing and psychology guides (museum/general/guides.md), sent word for word. Needs /sync.
 - 30 Dec (Claude): guides now add web tips; museum definitions that do not answer now trigger a web search. Mock tests.
+- 30 Dec (Claude): trading plans for a named account (saved rules plus web); firm abbreviations such as NLF. Mock tests.
 - 29 Dec (ChatGPT): added four affiliate deal entries directly to live D1 `propbot`: Moneta Funded (both supplied coupons and tracking link), Blue Guardian (40%, `PrinceR`), NextLevel Funded (60%, `PRINCE`), and Eightcap (`PRINCE10`). Verified all four rows with a read-back query. No Worker code change or redeploy needed; Telegram `/codes` response not independently tested.
 
 ## Open
