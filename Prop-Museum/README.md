@@ -439,3 +439,28 @@ These profiles are separate from retail evaluation/challenge providers.
 ## Identity and relationship records
 
 - [ATS Capital Partners](ATS-Capital-Partners.md) — affiliate/marketing brand; account operation assigned to Prop Account LLC, not verified as a standalone operator
+
+
+## Batch 1 — additional firms researched on 30 December 2026
+
+- [Foraxis](Foraxis.md) — Core, Edge and Axis; 1-Step, 2-Step and Instant routes
+- [FundedHive](FundedHive.md) — Classic 2-Step; risk tiers and A-Book payout conditions
+- [TradersYard](TradersYard.md) — custom one-step futures challenges
+- [Strix Options](Strix-Options.md) — options-focused evaluation; Strix, Express and Pro
+- [The Concept Trading](The-Concept-Trading.md) — scaling programmes and 90% Lock Rule
+- [Next Level Funded](Next-Level-Funded.md) — funded account rules and reward conditions
+- [MFA Traders](MFA-Traders.md) — 1-Phase, 2-Phase and Instant routes
+- [Phoenix Trader Funding](Phoenix-Trader-Funding.md) — Classic futures payout matrix and activation fees
+- [Keyrock](Keyrock.md) — institutional digital-asset market maker and OTC provider
+- [Old Mission Capital](Old-Mission-Capital.md) — institutional quantitative market maker
+- [Nyenburgh Holding — historical/bankrupt](Nyenburgh.md) — Dutch proprietary trading firm; bankruptcy confirmed by AFM
+- [Jerpoint Capital](Jerpoint-Capital.md) — global equities and merger-arbitrage investment firm
+- [GSR](GSR.md) — institutional digital-asset trading and liquidity provider
+- [Gravity Team](Gravity-Team.md) — institutional cryptocurrency market maker
+- [Great Point Capital](Great-Point-Capital.md) — US broker-dealer and professional trader infrastructure
+- [Kershner Trading Group](Kershner-Trading.md) — institutional proprietary trading firm
+- [Group One Trading](Group-One-Trading.md) — listed-options market maker
+- [Aspect Capital](Aspect-Capital.md) — systematic institutional investment manager
+- [The Trading Capital — historical/unverified](Trading-Capital.md) — archived third-party rules only; current operation not verified
+
+**Alias check:** Prop365 is treated as a former name of OneFunded and is not given a duplicate active-firm dossier. The separate name “Trading Capital” is retained only as a historical record and must not be confused with unrelated entities using that name.
