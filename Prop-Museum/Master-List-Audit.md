@@ -6,12 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **330 unique non-README Markdown records**:
-- **307 firm, programme, status and institutional profiles**
+The Museum index currently links **331 unique non-README Markdown records**:
+- **308 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 331 Markdown files: README.md plus 330 unique indexed records. README.md contains 333 Markdown link references, including repeated references, resolving to all 330 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
+The directory contains 332 Markdown files: README.md plus 331 unique indexed records. README.md contains 334 Markdown link references, including repeated references, resolving to all 331 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
@@ -156,3 +156,12 @@ All three records require the trader to verify country eligibility and payment/p
 | [Hola Prime — Futures](Hola-Prime-Futures.md) | Separate futures product-line dossier under Hola Prime; kept distinct from the existing Forex dossier. Covers 1-Step Prime and Direct Account examples. |
 
 The new records are based on official firm materials. Pricing is a dated snapshot; country eligibility and Ugandan payout availability remain items to verify before purchase. The three new Markdown records bring the repository to 330 unique non-README records. This does not certify runtime Telegram alias matching.
+
+
+## Additional crypto prop firm — 30 December 2026
+
+| Record | Classification and cautions |
+|---|---|
+| [WenCrypto](WenCrypto.md) | New crypto-only simulated firm record. Single Pass, Double Pass and Buy Now, Pay Later are separated. The 28-day inactivity rule qualifies its general no-fixed-deadline statement; EAs are prohibited. Payout methods and Uganda availability remain unverified. |
+
+The displayed fee examples are dated snapshots and should be rechecked against the selected account at checkout.
