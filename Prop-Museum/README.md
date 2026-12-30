@@ -517,3 +517,8 @@ Short forms are recorded as explicit aliases, not separate firm records.
 - [Mubite](Mubite.md) — crypto-focused simulated programmes; One-Step Pro/Lite, Two-Step Pro and Instant variants.
 - [Pipster](Pipster.md) — One-Phase, Two-Phase, Pipster Entry and Instant Funded; payout capacity and funded-stage restrictions documented.
 - [Hola Prime — Futures](Hola-Prime-Futures.md) — separate Futures product-line dossier under the existing Hola Prime brand; do not merge with Forex rules.
+
+
+## Additional crypto prop firm — 30 December 2026
+
+- [WenCrypto](WenCrypto.md) — Single Pass, Double Pass and Buy Now, Pay Later; crypto-only simulated accounts, 10-business-day withdrawal cycle and EA prohibition.
