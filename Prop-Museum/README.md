@@ -527,3 +527,14 @@ Short forms are recorded as explicit aliases, not separate firm records.
 ## Prelaunch futures provider — 30 December 2026
 
 - [Opal Futures — Prelaunch](Opal-Futures-Prelaunch.md) — planned Flex, Ascend and Pro programmes. The official site says it is not yet open; figures are prelaunch specifications, not live offers. Instant funding is not offered at launch.
+
+
+## Additional firms verified — 30 December 2026
+
+- [Flagship Funded](Flagship-Funded.md) — Anchor, Rudder, Helm, Port, Starboard, Vanguard and Vanguard+; model-specific trailing/static drawdowns and FDR payouts.
+- [OneStopProp](OneStopProp.md) — 1-Step, 2-Step and Instant; payout buffers, trading-day and consistency requirements.
+- [XPIPS](XPIPS.md) — 1-Step, 2-Step, Pay After Pass and Instant; catalogue-specific limits and funded consistency.
+- [PropMarket](PropMarket.md) — prediction-market evaluation for Polymarket and Kalshi; distinct from FX/CFD firms.
+- [Quantum Funding](Quantum-Funding.md) — 1-Step, 1-Step Prime, 2-Step and Instant; equity-based daily limits.
+- [TradePath Funding](TradePath-Funding.md) — FX/CFD, equities, futures and prediction-market products with separate rule matrices.
+- [Propanium](Propanium.md) — Instant, Boost, Flash, One-Step, Two-Step and Starter; common payout buffer and lifetime payout cap.
