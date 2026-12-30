@@ -155,6 +155,12 @@ Each firm file is written from official firm website/help-centre material only. 
 - [WeGetFunded](WeGetFunded.md)
 - [Swiss Firmup](Swiss-Firmup.md)
 
+## Additional futures firms — December 2026
+
+- [MILTRADERS](Miltraders.md)
+- [Lvlup Futures](Lvlup-Futures.md)
+- [Certa Futures](Certa-Futures.md)
+
 ## Pricing records
 
 - [Core Funded prices](Price-Core-Funded.md)
