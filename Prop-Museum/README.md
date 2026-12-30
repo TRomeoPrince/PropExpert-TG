@@ -426,3 +426,16 @@ These profiles are separate from retail evaluation/challenge providers.
 - [Hash Hedge](Hash-Hedge.md) — 1-Stage and 2-Stage crypto/RWA; separate US equities route
 
 - [Forex Funds Flow](Forex-Funds-Flow.md) — Instant Boost, Instant Static, 1-Step and 2-Step; incomplete schedule details flagged
+
+
+## New retail programme dossiers — 30 December 2026
+
+- [First Fund Club](First-Fund-Club.md) — FX/CFD, equities, crypto and prediction-market programmes
+- [Propr](Propr.md) — perpetual futures and prediction-market programmes; separate market rules
+- [Elites Funding](Elites-Funding.md) — Standard 2-Step, Express 1-Step and Instant Funding
+- [Day One Funded — Genesis](Day-One-Funded-Genesis.md) — FX/CFD programmes
+- [Day One Funded — Futures](Day-One-Funded-Futures.md) — futures programmes; separate from Genesis
+
+## Identity and relationship records
+
+- [ATS Capital Partners](ATS-Capital-Partners.md) — affiliate/marketing brand; account operation assigned to Prop Account LLC, not verified as a standalone operator
