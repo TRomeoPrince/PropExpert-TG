@@ -121,3 +121,16 @@ Three dossiers were added/refreshed: Next Level Funded, Next Stage Funded and Ve
 | VeloPerps | VP | Ambiguous acronym; resolve only when the user's query also signals crypto perpetuals or the VeloPerps context. |
 
 The README now contains this alias map and each dossier states its own aliases. This establishes canonical metadata for lookup. It does not by itself prove that the Telegram bot's runtime search normalizes abbreviations: that depends on whether the bot's retrieval/indexer reads the alias section or has an explicit alias dictionary. The bot should index aliases as searchable terms and return the canonical dossier while retaining the user's query as the matched alias.
+
+
+## Additional futures firms added — 30 December 2026
+
+The following distinct dossiers were added after reviewing the firms' own current websites and legal/programme pages:
+
+| Canonical record | Scope and important qualification |
+|---|---|
+| [MILTRADERS](Miltraders.md) | Futures Zero, Pro and Instant; Algo product identified but full public rule matrix not captured. Zero/Pro/Instant have materially different funded rules. |
+| [Lvlup Futures](Lvlup-Futures.md) | Futures Lvlup and Starter structures kept separate. Official pages conflict on evaluation expiry (no fixed expiry versus 30 days); written confirmation required. |
+| [Certa Futures](Certa-Futures.md) | Distinguishes customizable Evaluation-to-Live pathway from the separate simulated Certified Funded agreement. Do not merge their payout/drawdown rules. |
+
+These records are not endorsements. All three require a country-eligibility and payout-rail check for Ugandan residents before purchase. Current checkout/agreement terms take precedence over dated promotional prices and website summaries.
