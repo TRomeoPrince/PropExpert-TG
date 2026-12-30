@@ -107,3 +107,17 @@ Three new retail simulated-trading programme dossiers were added and indexed:
 ### Updated repository coverage
 
 The previous index contained 316 non-README Markdown records: 293 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide. Adding these three dossiers brings the index to **319 unique non-README records**: **296 profiles**, 22 price snapshots and one audit guide. The directory therefore contains **320 Markdown files including README.md**, assuming the existing inventory remains unchanged. This count is a GitHub directory/index count, not a count of distinct active retail firms.
+
+
+## Alias-resolution additions — 30 December 2026
+
+Three dossiers were added/refreshed: Next Level Funded, Next Stage Funded and VeloPerps. They are distinct providers.
+
+| Canonical firm | Accepted alias/search phrase | Collision handling |
+|---|---|---|
+| Next Level Funded | NLF; NextLvl Funded | Do not map to Next Stage Funded. |
+| Next Stage Funded | NSF; NextStageFunded | Do not map to Next Level Funded. |
+| VeloPerps | Velo | Exact brand alias. |
+| VeloPerps | VP | Ambiguous acronym; resolve only when the user's query also signals crypto perpetuals or the VeloPerps context. |
+
+The README now contains this alias map and each dossier states its own aliases. This establishes canonical metadata for lookup. It does not by itself prove that the Telegram bot's runtime search normalizes abbreviations: that depends on whether the bot's retrieval/indexer reads the alias section or has an explicit alias dictionary. The bot should index aliases as searchable terms and return the canonical dossier while retaining the user's query as the matched alias.
