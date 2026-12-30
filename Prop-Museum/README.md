@@ -553,3 +553,9 @@ Short forms are recorded as explicit aliases, not separate firm records.
 ## Additional retail prop firm added — 30 December 2026
 
 - [QT Funded (Quant Tekel)](Quant-Tekel.md) — QT One, QT Two, QT Power and QT Instant; separate QT One Perps crypto programme. The legal Terms schedule is treated as controlling where product pages differ.
+
+
+## Additional firms verified — 30 December 2026
+
+- [Investabl](Investabl.md) — Ultra, Pro, 2-Step, Instant Flow and Instant Lite; live rules engine, static/trailing loss distinctions, on-chain payout conditions and published restricted-region list.
+- [F8 Funds](F8-Funds.md) — 1 Step Standard, 2 Step Classic, 2 Step Pro and Instant Evaluation; static drawdown, programme-specific payout cycles and funded-stage requirements.
