@@ -183,6 +183,11 @@ async function handle(msg, env) {
   let out = named ? "NEEDS_FIRM" : await explain(env, question, previous, simplify, followUp, followUp && last ? last.q : "", hits);
   // A real general question with nothing in the museum goes to web search
   const missing = !followUp && !hits && out && !out.includes("IGNORE");
+  // Every model failed: say so kindly and keep the conversation memory
+  if (!out) {
+    if (auto) return;
+    return reply("Give me a moment and send that again. I'm handling a lot of questions.");
+  }
   if (out.includes("NEEDS_FIRM") || missing) {
     const general = out.includes("NEEDS_FIRM") ? "" : out;
     out = await answer(env, named && !asked.length ? question + " (" + topic.join(", ") + ")" : question, previous);
@@ -470,9 +475,15 @@ async function onButton(cb, env) {
   return handle({ chat, from: cb.from, message_id: cb.message.message_id, text: "/" + name }, env);
 }
 
+async function resting(env, name) {
+  return Date.now() < Number(await getState(env, "rest:" + name));
+}
+const rest = (env, name, seconds) => setState(env, "rest:" + name, String(Date.now() + seconds * 1000));
+
 // Groq: fast free model. With search=true it browses the web. Returns "" on any problem
 async function askGroq(env, chat, search) {
-  if (!env.GROQ_API_KEY) return "";
+  const lane = search ? "groqsearch" : "groq";
+  if (!env.GROQ_API_KEY || (await resting(env, lane))) return "";
   try {
     const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
@@ -489,6 +500,7 @@ async function askGroq(env, chat, search) {
     });
     if (!r.ok) {
       console.error("Groq error " + r.status);
+      if (r.status === 429) await rest(env, lane, 60);
       return "";
     }
     return (await r.json()).choices?.[0]?.message?.content?.trim() || "";
@@ -622,6 +634,11 @@ async function answer(env, question, previous) {
   }
 
   const web = await search(env, question, previous);
+  if (!web.length) {
+    // Tavily used up or down: let Groq search instead
+    const found = await webAnswer(env, "Prop trading firm question: " + question);
+    if (found) return found + "\n\n(From a web search, not verified. Check before buying.)";
+  }
   if (!web.length) return "I couldn't find reliable information on that. Please check the firm's official site.";
   const data = web.map((w) => "PAGE: " + w.title + "\nURL: " + w.url + "\n" + w.content).join("\n\n");
   const text = await ask(env, question, previous, data);
@@ -866,6 +883,8 @@ async function onVote(cb, env) {
 // Returns { text, note }; empty text makes the caller use a backup
 async function askGemini(env, chat, ms = 8000) {
   if (!env.GEMINI_API_KEY) return { text: "", note: "no key" };
+  // The admin test uses a longer wait and always really tries
+  if (ms <= 8000 && (await resting(env, "gemini"))) return { text: "", note: "resting" };
   const system = chat.messages.filter((m) => m.role === "system").map((m) => m.content).join("\n");
   const turns = chat.messages.filter((m) => m.role !== "system");
   const input = turns.length === 1 ? turns[0].content :
@@ -893,6 +912,7 @@ async function askGemini(env, chat, ms = 8000) {
     return { text, note: text ? "working" : "empty reply" };
   } catch (e) {
     console.error("Gemini failed: " + e.message);
+    await rest(env, "gemini", 300);
     return { text: "", note: "no response" };
   }
 }

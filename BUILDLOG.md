@@ -33,6 +33,7 @@ Any prop firm; answers in group and private chat; simple explanations; the owner
 - 30 Dec (Claude): short forms (FN, NLF, Velo) resolved from museum names, then web; learned ones are remembered. Mock tests.
 - 30 Dec (Claude): Feedback / Bug button; admin replies to feedback are forwarded to the member. Mock tests.
 - 30 Dec (Claude): broadcast picker to choose groups and private users. Mock tests.
+- 30 Dec (Claude): premium plan saved (FUTURE_PLANS.md); rate-limited models are skipped, all-failed message is friendly, Groq search backs up Tavily. Mock tests.
 - 29 Dec (ChatGPT): added four affiliate deal entries directly to live D1 `propbot`: Moneta Funded (both supplied coupons and tracking link), Blue Guardian (40%, `PrinceR`), NextLevel Funded (60%, `PRINCE`), and Eightcap (`PRINCE10`). Verified all four rows with a read-back query. No Worker code change or redeploy needed; Telegram `/codes` response not independently tested.
 
 ## Open
