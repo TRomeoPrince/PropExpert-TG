@@ -183,3 +183,13 @@ This is a status record, not a claim that Opal Futures has launched. The terms s
 | [TradeXProp](TradeXProp.md) | New firm record. Forex X-1/X-2, Crypto X-1/X-2 and Instant Funded X are separated. The Forex X-2 minimum-day field differs between the main comparison and Help Desk article; crypto X-2 phase-target order should be confirmed at checkout. Funded-account capital is described as notional. |
 
 The firm makes promotional payout claims; these are identified as company claims rather than independently verified statistics. Country eligibility and payment access should be checked before purchase.
+
+
+## Additional firms verified — 30 December 2026
+
+| Record | Classification and cautions |
+|---|---|
+| [FirewoodFunded](FirewoodFunded.md) | New simulated retail programme provider. Instant, One-Step and Two-Step are separated. The homepage Instant example shows a 4% daily drawdown and trailing maximum drawdown, but these figures must not be transferred to evaluation products. The rules explainer makes several limits challenge-specific; verify the exact selector matrix and Uganda eligibility/payout rails. |
+| [DojoTraders](DojoTraders.md) | New multi-market simulated programme provider. Six distinct routes across CFD, futures, crypto and US equities. Prop Account, LLC provides assessments and receives fees; the One-Step Futures product is subscription-based, unlike the stated one-time evaluation model. Numeric risk limits and Uganda payment/withdrawal access require checkout/agreement verification. |
+
+These additions are official-source dossiers, not endorsements or proof of payout reliability. Current checkout and account agreements take precedence over general marketing summaries.
