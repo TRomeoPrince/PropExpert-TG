@@ -82,12 +82,22 @@ async function handle(msg, env) {
       cmd = [text, pending, undefined, text];
     }
   }
+  if (cmd && cmd[1].toLowerCase() === "start" && cmd[3] === "feedback" && msg.chat.type === "private") {
+    await setState(env, "pending:" + msg.from.id, "feedback");
+    return reply(PROMPTS.feedback);
+  }
+  // The admin replies to a feedback message to answer that person
+  const to = msg.reply_to_message?.text?.match(/^Feedback from [^\n]*\[id:(-?\d+)\]\n/);
+  if (to && !cmd && msg.chat.type === "private" && (await getState(env, "admin")) === String(msg.from.id)) {
+    const sent = await tg(env, "sendMessage", { chat_id: Number(to[1]), text: "Reply from the admin:\n" + text });
+    return reply(sent.ok === false ? "Couldn't send it. They may need to start the bot first." : "Sent.");
+  }
   if (cmd && ["start", "help", "menu"].includes(cmd[1].toLowerCase())) return menu(env, msg);
 
   if (cmd && cmd[1].toLowerCase() === "feedback") {
     if (!cmd[3].trim()) return reply("Type your feedback after /feedback");
-    await tellAdmin(env, "Feedback from " + (msg.from.first_name || msg.from.id) + ":\n" + cmd[3].trim().slice(0, 1000));
-    return reply("Thanks, I've passed it on.");
+    await tellAdmin(env, "Feedback from " + (msg.from.first_name || "member") + " [id:" + msg.from.id + "]\n" + cmd[3].trim().slice(0, 1000));
+    return reply("Thanks. Your message has gone to the admin.");
   }
   if (cmd && cmd[1].toLowerCase() === "sync" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await sync(env));
   if (cmd && cmd[1].toLowerCase() === "aitest" && (await getState(env, "admin")) === String(msg.from.id)) return reply(await testModels(env));
@@ -367,13 +377,13 @@ const PROMPTS = {
   addlink: "Send: Firm | https://your-link",
   delcode: "Send the firm name to remove.",
   broadcast: "Type the message to broadcast.",
-  feedback: "Type your feedback.",
+  feedback: "Type your feedback, or describe the bug: what you asked and what went wrong. It goes straight to the admin.",
   ask: "Type your question.",
 };
 
 // Keyboard buttons under the message box (private chats). Label -> command
 const KEYS = {
-  "❓ Ask": "ask", "🏷 Discount codes": "codes", "🏢 Firms": "firms", "💬 Feedback": "feedback",
+  "❓ Ask": "ask", "🏷 Discount codes": "codes", "🏢 Firms": "firms", "💬 Feedback": "feedback", "📝 Feedback / Bug": "feedback",
   "🛠 Admin": "panel", "⬅️ Back": "menu",
   "➕ Add code": "addcode", "🔗 Add link": "addlink", "📋 My codes": "mycodes", "🗑 Remove code": "delcode",
   "📣 Broadcast": "broadcast", "🔄 Sync museum": "sync", "🤖 AI test": "aitest",
@@ -406,16 +416,16 @@ async function pressKey(env, msg, name) {
 
 async function menu(env, msg) {
   if (msg.chat.type === "private") {
-    const rows = [["❓ Ask", "🏷 Discount codes"], ["🏢 Firms", "💬 Feedback"]];
+    const rows = [["❓ Ask", "🏷 Discount codes"], ["🏢 Firms", "📝 Feedback / Bug"]];
     if ((await getState(env, "admin")) === String(msg.from.id)) rows.push(["🛠 Admin"]);
-    return keyboard(env, msg.chat.id, "Choose an option below.", rows);
+    return keyboard(env, msg.chat.id, "Choose an option below.\nFound a bug or have an idea? Tap 📝 Feedback / Bug.", rows);
   }
   const b = (text, id) => ({ text, callback_data: "m:" + id });
-  const rows = [[b("Ask a question", "ask")], [b("Discount codes", "codes"), b("Firms", "firms")], [b("Feedback", "feedback")]];
+  const rows = [[b("Ask a question", "ask")], [b("Discount codes", "codes"), b("Firms", "firms")], [{ text: "Feedback / Report a bug", url: "https://t.me/" + env.BOT_USERNAME + "?start=feedback" }]];
   if (msg.chat.type === "private" && (await getState(env, "admin")) === String(msg.from.id))
     rows.push([b("Add code", "addcode"), b("Add link", "addlink")], [b("My codes", "mycodes"), b("Remove code", "delcode")],
       [b("Broadcast", "broadcast"), b("Sync museum", "sync")], [b("AI test", "aitest")]);
-  return tg(env, "sendMessage", { chat_id: msg.chat.id, text: "What would you like to do?", reply_markup: { inline_keyboard: rows } });
+  return tg(env, "sendMessage", { chat_id: msg.chat.id, text: "What would you like to do?\nFound a bug or have an idea? Tap Feedback / Report a bug.", reply_markup: { inline_keyboard: rows } });
 }
 
 async function onButton(cb, env) {
