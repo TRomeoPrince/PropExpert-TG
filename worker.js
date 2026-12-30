@@ -40,7 +40,7 @@ function tg(env, method, body) {
   });
 }
 
-const TOPIC = /price|pricing|cost|fees?|how much|cheapest|consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|discount|coupon|promo ?code|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
+const TOPIC = /price|pricing|cost|fees?|how much|cheapest|consistency|draw ?down|payout|prop ?firm|funded|evaluation|challenge|profit (target|split)|how (to|do i|can i) pass|passing|psycholog|revenge trad|overtrad|fomo|discount|coupon|promo ?code|news trading|scaling|daily loss|trailing|lot size|hedging|copy.?trad|refund|phase ?[12]/i;
 const ASKING = /\?|\b(what|how|why|which|explain|meaning|mean|anyone|help|understand|can (i|we|you)|does|do i|is it)\b/i;
 const SIMPLER = /simpl|(don.?t|do not|didn.?t|not) (really )?understand|confus|explain (again|it simply|easier)|break (it )?down|i.?m lost/i;
 // Openers that continue a recent answer even without using Telegram's reply
@@ -147,6 +147,12 @@ async function handle(msg, env) {
   if (!topic.length && followUp && last?.f) topic = last.f;
   const thanks = /^(thanks?( you)?|ok(ay)?|nice|great|cool)\W*$/i.test(question);
   const named = !simplify && !thanks && topic.length > 0;
+  // Written guides are sent as they are, unless a firm is named
+  const written = !simplify && !asked.length ? await guide(env, question) : "";
+  if (written) {
+    await setState(env, key, JSON.stringify({ t: Date.now(), q: question, a: written.slice(0, 1500), f: [] }));
+    return reply(written, true);
+  }
   if (!simplify && WANTS_DEAL.test(question)) {
     await setState(env, key, JSON.stringify({ t: Date.now(), q: question, a: topic.join(", "), f: topic.slice(0, 3) }));
     return reply(await dealReply(env, topic, question), true);
@@ -628,6 +634,14 @@ async function search(env, question, previous) {
 }
 
 const REPO = "TRomeoPrince/PropExpert-TG";
+
+async function guide(env, question) {
+  const { results } = await env.DB.prepare("SELECT title, body FROM museum WHERE path = 'museum/general/guides.md'").all();
+  const q = question.toLowerCase();
+  const hit = results.find((row) => (row.body.match(/^Keywords:(.*)$/im)?.[1] || "").split(",")
+    .some((w) => w.trim() && new RegExp("\\b" + w.trim() + "\\b").test(q)));
+  return hit ? hit.body.replace(/^Keywords:.*$/im, "").trim() : "";
+}
 
 // General entries whose keywords appear in the question
 async function museum(env, question) {
