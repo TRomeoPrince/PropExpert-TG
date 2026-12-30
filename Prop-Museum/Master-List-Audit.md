@@ -134,3 +134,14 @@ The following distinct dossiers were added after reviewing the firms' own curren
 | [Certa Futures](Certa-Futures.md) | Distinguishes customizable Evaluation-to-Live pathway from the separate simulated Certified Funded agreement. Do not merge their payout/drawdown rules. |
 
 These records are not endorsements. All three require a country-eligibility and payout-rail check for Ugandan residents before purchase. Current checkout/agreement terms take precedence over dated promotional prices and website summaries.
+
+
+## Additional firms and programme dossiers — 30 December 2026
+
+| Record | Classification and cautions |
+|---|---|
+| [FundYourEdge](FundYourEdge.md) | New futures-focused firm record. Prime and Clear packages differ in daily loss, consistency and payout rules; all accounts are simulated. |
+| [SpiceProp](SpiceProp.md) | New multi-asset simulated programme record. Six distinct products documented; do not merge instant and evaluation tracks. Company states it is not a regulated financial institution. |
+| [FundedNext Futures](FundedNext-Futures.md) | Separate futures product-line dossier under the existing FundedNext brand; do not merge its rules with FundedNext CFD accounts. |
+
+All three records require the trader to verify country eligibility and payment/payout availability before purchase. Dated prices are snapshots, not permanent offers.
