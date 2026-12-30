@@ -6,12 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **333 unique non-README Markdown records**:
-- **310 firm, programme, status and institutional profiles**
+The Museum index currently links **340 unique non-README Markdown records**:
+- **317 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 334 Markdown files: README.md plus 333 unique indexed records. README.md contains 336 Markdown link references, including repeated references, resolving to all 333 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
+The directory contains 341 Markdown files: README.md plus 340 unique indexed records. README.md contains 343 Markdown link references, including repeated references, resolving to all 340 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
