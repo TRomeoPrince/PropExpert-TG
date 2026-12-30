@@ -6,12 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **343 unique non-README Markdown records**:
-- **320 firm, programme, status and institutional profiles**
+The Museum index currently links **345 unique non-README Markdown records**:
+- **322 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 344 Markdown files: README.md plus 343 unique indexed records. README.md contains 346 Markdown link references, including repeated references, resolving to all 343 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
+The directory contains 346 Markdown files: README.md plus 345 unique indexed records. README.md contains 348 Markdown link references, including repeated references, resolving to all 345 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
@@ -193,3 +193,13 @@ The firm makes promotional payout claims; these are identified as company claims
 | [DojoTraders](DojoTraders.md) | New multi-market simulated programme provider. Six distinct routes across CFD, futures, crypto and US equities. Prop Account, LLC provides assessments and receives fees; the One-Step Futures product is subscription-based, unlike the stated one-time evaluation model. Numeric risk limits and Uganda payment/withdrawal access require checkout/agreement verification. |
 
 These additions are official-source dossiers, not endorsements or proof of payout reliability. Current checkout and account agreements take precedence over general marketing summaries.
+
+
+## Additional firms verified — 30 December 2026
+
+| Record | Classification and cautions |
+|---|---|
+| [Investabl](Investabl.md) | New simulated FX/CFD programme provider. Five routes are separated. Its live rulebook distinguishes static evaluation drawdown from Instant Flow trailing drawdown, includes 20-second minimum holding and news-profit exclusions, and describes on-chain rewards. Operator says it is not regulated by a financial authority. Uganda is not on the currently listed restricted-region list, but sanctions screening and payment access still require confirmation. |
+| [F8 Funds](F8-Funds.md) | New simulated evaluation provider. Four programme models have materially different targets, daily/max loss, splits and first payout cycles. Static public programme page does not expose the full model-specific funded trading rules; missing values remain Not stated. Uganda eligibility and payout rails are not stated. |
+
+These are new dossiers based on the firms' own published pages. They are not endorsements or independent payout-verification findings.
