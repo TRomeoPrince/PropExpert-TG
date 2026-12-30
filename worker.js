@@ -3,7 +3,7 @@
 // Secrets:  BOT_TOKEN, WEBHOOK_SECRET   Variable: BOT_USERNAME (no @)
 // Optional: TAVILY_API_KEY, NVIDIA_API_KEY (secrets), NVIDIA_MODEL, MODEL
 const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-const DAILY_LIMIT = 10; // AI questions per user per day (UTC)
+const DAILY_LIMIT = 50; // AI questions per user per day (UTC)
 
 const HELP = "Ask me about prop firms.\n/ask your question\n/price Firm Name - current account prices\n/firms - firms I have verified data for\n/codes - current discount codes\n/feedback your message\nPrices are time-sensitive; confirm at the official checkout.";
 

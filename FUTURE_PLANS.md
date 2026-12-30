@@ -1,6 +1,6 @@
 # Future plan: premium (not built)
 
-Free: firm rules, explanations, breach warnings, our codes and links, about 10 questions a day.
+Free: firm rules, explanations, breach warnings, our codes and links, a limited number of questions a day (50 during the marketing period).
 
 Premium ideas, in order:
 1. Account guard: member enters balance, high point and rules; bot shows loss room left and suggested risk per trade.
