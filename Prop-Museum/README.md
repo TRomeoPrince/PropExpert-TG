@@ -510,3 +510,10 @@ These profiles are separate from retail evaluation/challenge providers.
 | VP | Ambiguous; require crypto-perps context before resolving to VeloPerps |
 
 Short forms are recorded as explicit aliases, not separate firm records.
+
+
+## Additional firms and product-line dossiers — 30 December 2026
+
+- [Mubite](Mubite.md) — crypto-focused simulated programmes; One-Step Pro/Lite, Two-Step Pro and Instant variants.
+- [Pipster](Pipster.md) — One-Phase, Two-Phase, Pipster Entry and Instant Funded; payout capacity and funded-stage restrictions documented.
+- [Hola Prime — Futures](Hola-Prime-Futures.md) — separate Futures product-line dossier under the existing Hola Prime brand; do not merge with Forex rules.
