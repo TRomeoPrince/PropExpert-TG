@@ -543,3 +543,8 @@ Short forms are recorded as explicit aliases, not separate firm records.
 ## Additional FX and crypto prop firm — 30 December 2026
 
 - [TradeXProp](TradeXProp.md) — Forex X-1/X-2, Crypto X-1/X-2 and Instant Funded X. Programme-specific consistency, static/trailing drawdown and payout cycles are separated; fee tables are dated snapshots.
+
+
+## Additional retail prop firm added — 30 December 2026
+
+- [QT Funded (Quant Tekel)](Quant-Tekel.md) — QT One, QT Two, QT Power and QT Instant; separate QT One Perps crypto programme. The legal Terms schedule is treated as controlling where product pages differ.
