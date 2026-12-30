@@ -11,7 +11,7 @@ The Museum index currently links **271 unique Markdown records**:
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 272 Markdown files: the README plus 271 indexed files. Those 271 README targets comprise 248 firm, programme, status and institutional profiles, 22 dated price snapshots and this one audit guide. The Cloudflare D1 `museum` table previously contained 252 unique records (all Markdown files except the README), with no duplicate paths. This batch adds 19 dossier paths; the D1 mirror must be synchronized and verified before its current count and hashes can be certified.
+The directory contains 272 Markdown files: the README plus 271 indexed files. Those 271 README targets comprise 248 firm, programme, status and institutional profiles, 22 dated price snapshots and this one audit guide. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
@@ -80,7 +80,7 @@ Nineteen new Markdown dossiers were added in this batch. They cover eight retail
 - Institutional firms are not retail challenge providers; no retail fees, drawdown rules or payout splits are inferred for them.
 
 ### Coverage count after this batch
-The previous audit counted 229 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide (252 indexed records). After adding 19 dossiers, the index contains **271 unique Markdown records**: 248 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide. The repository directory contains 272 Markdown files including README.md. The 19 new dossier records and the updated audit were synchronized to D1; their stored SHA values were checked against the current GitHub blob SHA values.
+The previous audit counted 229 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide (252 indexed records). After adding 19 dossiers, the index contains **271 unique Markdown records**: 248 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide. The repository directory contains 272 Markdown files including README.md. The 19 new dossier records and the updated audit were synchronized to D1; their stored SHA values were checked against the current GitHub blob SHA values. The global D1 table also contains duplicate legacy paths, so no overall D1 coverage total is claimed.
 
 ### Remaining master-list work
 This batch does not establish that the original 300-name list is complete. The original-list source still needs full alias-aware reconciliation, and the 105 names that were not recoverable in the earlier history remain unresolved until the original list is recovered. Do not claim the museum is complete based only on this batch.
