@@ -538,3 +538,8 @@ Short forms are recorded as explicit aliases, not separate firm records.
 - [Quantum Funding](Quantum-Funding.md) — 1-Step, 1-Step Prime, 2-Step and Instant; equity-based daily limits.
 - [TradePath Funding](TradePath-Funding.md) — FX/CFD, equities, futures and prediction-market products with separate rule matrices.
 - [Propanium](Propanium.md) — Instant, Boost, Flash, One-Step, Two-Step and Starter; common payout buffer and lifetime payout cap.
+
+
+## Additional FX and crypto prop firm — 30 December 2026
+
+- [TradeXProp](TradeXProp.md) — Forex X-1/X-2, Crypto X-1/X-2 and Instant Funded X. Programme-specific consistency, static/trailing drawdown and payout cycles are separated; fee tables are dated snapshots.
