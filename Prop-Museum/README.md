@@ -468,3 +468,7 @@ These profiles are separate from retail evaluation/challenge providers.
 - [The Trading Capital — historical/unverified](Trading-Capital.md) — archived third-party rules only; current operation not verified
 
 **Alias check:** Prop365 is treated as a former name of OneFunded and is not given a duplicate active-firm dossier. The separate name “Trading Capital” is retained only as a historical record and must not be confused with unrelated entities using that name.
+
+## Additional rules added — 30 December 2026
+
+- [Plutus Trade Base (PTB)](Plutus-Trade-Base.md) — also known as PTB, PlutusTradeBase, PTB Funding and “Plutustraderbases”; one firm, not separate entries. Covers Lightning, Freedom, Adventure, Two-Step and Instant.
