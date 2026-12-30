@@ -188,6 +188,10 @@ Prices are snapshots checked on 29 December 2026. Treat promotions and checkout 
 - [Maven Trading prices](Price-Maven-Trading.md)
 - [The Trading Pit — CFD and Stocks prices](Price-The-Trading-Pit-CFD-Stocks.md)
 
+## Additional rules added — 30 December 2026
+
+- [Yo Pips](Yo-Pips.md) — Core, Edge, Summit, PassFirst and Instant; includes dated fees and notes the official-page conflict over RTX5 funded consistency.
+
 ## Editorial rules
 
 - Use official firm pages/help centres as sources.
