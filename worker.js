@@ -51,15 +51,16 @@ const MEMORY_GROUP_MS = 30 * 60 * 1000;
 async function handle(msg, env) {
   // Remember where broadcasts can go
   if (msg?.chat && msg.chat.type !== "channel")
-    await env.DB.prepare("INSERT OR IGNORE INTO chats (id) VALUES (?)").bind(String(msg.chat.id)).run();
+    await env.DB.prepare("INSERT INTO chats (id, title) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET title = excluded.title")
+      .bind(String(msg.chat.id), msg.chat.title || null).run();
   // Skip bots and channel posts forwarded into the discussion group
   if (!msg?.text || msg.from?.is_bot || msg.is_automatic_forward) return;
   const bot = env.BOT_USERNAME.toLowerCase();
   const text = msg.text.trim();
   let note = "";
-  const reply = (t, rate) =>
+  const reply = async (t, rate) =>
     tg(env, "sendMessage", {
-      ...(t.startsWith("Preview:") ? { reply_markup: { inline_keyboard: [[{ text: "Send", callback_data: "m:confirm" }, { text: "Cancel", callback_data: "m:cancel" }]] } } : {}),
+      ...(t.startsWith("Preview:") ? { reply_markup: await picker(env) } : {}),
       ...(rate ? { reply_markup: { inline_keyboard: [[{ text: "👍", callback_data: "fb:1" }, { text: "👎", callback_data: "fb:0" }]] } } : {}),
       chat_id: msg.chat.id,
       text: (note + t).slice(0, 4000),
@@ -298,16 +299,17 @@ async function extraCommands(msg, cmd, env) {
   }
   if (name === "broadcast") {
     if (!arg) return "Use: /broadcast your message";
-    await setState(env, "broadcast", JSON.stringify({ text: arg, sent: [] }));
-    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM chats WHERE muted = 0 AND id != ?").bind(String(msg.chat.id)).first();
-    return "Preview:\n\n" + arg + "\n\nWill go to " + row.n + " chat(s). Send /confirm or /cancel.";
+    await setState(env, "broadcast", JSON.stringify({ text: arg, sent: [], targets: [] }));
+    return "Preview:\n\n" + arg + "\n\nTick who gets it, then tap Send.";
   }
   if (name === "confirm") {
     const saved = await getState(env, "broadcast");
     if (!saved) return "Nothing to send.";
     const job = JSON.parse(saved);
     const all = (await env.DB.prepare("SELECT id FROM chats WHERE muted = 0 AND id != ?").bind(String(msg.chat.id)).all()).results;
-    const todo = all.filter((c) => !job.sent.includes(c.id));
+    const picked = (c) => (c.id.startsWith("-") ? job.targets?.includes(c.id) : job.targets?.includes("users"));
+    const todo = all.filter((c) => picked(c) && !job.sent.includes(c.id));
+    if (!todo.length && !job.sent.length) return "Nobody is selected. Tick at least one box on the preview, then tap Send.";
     let ok = 0;
     for (const c of todo.slice(0, 35)) {
       const r = await tg(env, "sendMessage", { chat_id: Number(c.id), text: job.text });
@@ -414,6 +416,30 @@ async function pressKey(env, msg, name) {
   return name;
 }
 
+// Tick boxes for who receives a broadcast
+async function picker(env) {
+  const job = JSON.parse((await getState(env, "broadcast")) || "{}");
+  const chosen = job.targets || [];
+  const groups = (await env.DB.prepare("SELECT id, title FROM chats WHERE muted = 0 AND id LIKE '-%' ORDER BY title LIMIT 40").all()).results;
+  const box = (id, label) => [{ text: (chosen.includes(id) ? "✅ " : "⬜ ") + label, callback_data: "b:" + id }];
+  return { inline_keyboard: [
+    ...groups.map((g) => box(g.id, g.title || "Group " + g.id)),
+    box("users", "Private users"),
+    [{ text: "Send", callback_data: "m:confirm" }, { text: "Cancel", callback_data: "m:cancel" }],
+  ] };
+}
+
+async function toggleTarget(cb, env) {
+  await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
+  const saved = await getState(env, "broadcast");
+  if (!saved || !cb.message || (await getState(env, "admin")) !== String(cb.from.id)) return;
+  const job = JSON.parse(saved);
+  const id = cb.data.slice(2);
+  job.targets = job.targets.includes(id) ? job.targets.filter((t) => t !== id) : [...job.targets, id];
+  await setState(env, "broadcast", JSON.stringify(job));
+  await tg(env, "editMessageReplyMarkup", { chat_id: cb.message.chat.id, message_id: cb.message.message_id, reply_markup: await picker(env) });
+}
+
 async function menu(env, msg) {
   if (msg.chat.type === "private") {
     const rows = [["❓ Ask", "🏷 Discount codes"], ["🏢 Firms", "📝 Feedback / Bug"]];
@@ -429,6 +455,7 @@ async function menu(env, msg) {
 }
 
 async function onButton(cb, env) {
+  if (cb.data.startsWith("b:")) return toggleTarget(cb, env);
   if (!cb.data.startsWith("m:")) return onVote(cb, env);
   await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
   if (!cb.message) return;
