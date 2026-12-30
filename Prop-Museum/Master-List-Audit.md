@@ -94,3 +94,16 @@ Added `Yo-Pips.md` as a new retail simulated FX/CFD prop-programme dossier. The 
 ## Plutus Trade Base / PTB addition — 30 December 2026
 
 Added `Plutus-Trade-Base.md` for Plutus Trade Base. “PTB”, “PlutusTradeBase”, “PTB Funding” and the user's “Plutustraderbases” spelling are treated as aliases of the same provider, not separate firms. The dossier covers Lightning, Freedom, Adventure, Two-Step and Instant programmes; corporate disclosures; fees; payout mechanics; trading restrictions; KYC and country eligibility. The README index and D1 mirror are being updated against the current GitHub file hashes.
+
+
+## Additional firm batch — 30 December 2026
+
+Three new retail simulated-trading programme dossiers were added and indexed:
+
+- **VFunded:** four routes (Sprint, Classic, Ascend and Edge Instant), with published fee and risk matrices. Country-specific eligibility and some detailed trading/payout conditions remain subject to the official policy documents.
+- **PropHelix:** Odyssey is a multi-stage $10K-to-$1M progression with a 6% target per stage, 4% daily loss and 8% static overall loss. Other advertised paths (Instant, Steady and Vortex) remain separate and are not assigned Odyssey rules.
+- **Verodus:** 1-Step, 2-Step Lite, 2-Step Pro and Instant are listed separately. The captured official page exposed a full 1-Step summary and qualified-performance conditions, but not the complete model-by-model numerical matrix; missing values remain marked Not stated.
+
+### Updated repository coverage
+
+The previous index contained 316 non-README Markdown records: 293 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide. Adding these three dossiers brings the index to **319 unique non-README records**: **296 profiles**, 22 price snapshots and one audit guide. The directory therefore contains **320 Markdown files including README.md**, assuming the existing inventory remains unchanged. This count is a GitHub directory/index count, not a count of distinct active retail firms.
