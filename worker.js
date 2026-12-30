@@ -496,7 +496,7 @@ async function askGroq(env, chat, search) {
         max_completion_tokens: search ? 3000 : 1200,
         ...(search ? { tools: [{ type: "browser_search" }], tool_choice: "required" } : {}),
       }),
-      signal: AbortSignal.timeout(search ? 18000 : 7000),
+      signal: AbortSignal.timeout(search ? 12000 : 7000),
     });
     if (!r.ok) {
       console.error("Groq error " + r.status);
@@ -634,17 +634,12 @@ async function answer(env, question, previous) {
   }
 
   const web = await search(env, question, previous);
-  if (!web.length) {
-    // Tavily used up or down: let Groq search instead
-    const found = await webAnswer(env, "Prop trading firm question: " + question);
-    if (found) return found + "\n\n(From a web search, not verified. Check before buying.)";
-  }
   if (!web.length) return "I couldn't find reliable information on that. Please check the firm's official site.";
   const data = web.map((w) => "PAGE: " + w.title + "\nURL: " + w.url + "\n" + w.content).join("\n\n");
-  const text = await ask(env, question, previous, data);
-  if (!text || text.includes("NOT_FOUND")) {
-    const found = await webAnswer(env, "Prop trading firm question: " + question);
-    if (found) return found + "\n\n(From a web search, not verified. Check before buying.)";
+  let text = await ask(env, question, previous, data);
+  if ((!text || text.includes("NOT_FOUND")) && web[0].groq) {
+    const more = await tavily(env, question, previous);
+    if (more.length) text = await ask(env, question, previous, more.map((w) => "PAGE: " + w.title + "\n" + w.content).join("\n\n"));
   }
   if (!text || text.includes("NOT_FOUND")) return "I couldn't confirm that. Please check the firm's official site. Tip: include the firm name and account type.";
   return text + "\n\n(From a web search, not verified. Check before buying.)";
@@ -674,6 +669,18 @@ async function ask(env, question, previous, data) {
 }
 
 async function search(env, question, previous) {
+  const key = ("g:" + question + " " + (previous || "").slice(0, 100)).toLowerCase().slice(0, 390);
+  const hit = await env.DB.prepare("SELECT data FROM cache WHERE q = ? AND day >= date('now', '-3 days')").bind(key).first();
+  if (hit) return JSON.parse(hit.data);
+  // Groq searches first; Tavily is the backup
+  const found = await webAnswer(env, "Prop trading firm research: " + question + (previous ? " (context: " + previous.slice(0, 200) + ")" : ""));
+  if (!found) return tavily(env, question, previous);
+  const pages = [{ title: "Web search", url: "", content: found, groq: true }];
+  await env.DB.prepare("INSERT OR REPLACE INTO cache (q, data, day) VALUES (?, ?, date('now'))").bind(key, JSON.stringify(pages)).run();
+  return pages;
+}
+
+async function tavily(env, question, previous) {
   if (!env.TAVILY_API_KEY) return [];
   const query = ("prop firm " + question + " " + (previous || "").slice(0, 100)).toLowerCase().slice(0, 390);
   const hit = await env.DB.prepare("SELECT data FROM cache WHERE q = ? AND day >= date('now', '-3 days')").bind(query).first();
@@ -740,7 +747,7 @@ async function shortForm(env, question) {
   let found = names.filter((n) => parts(n).map((p) => p[0]).join("") === short || (short.length >= 4 && parts(n).join("").startsWith(short)));
   if (found.length !== 1) {
     // Ask the web what the short form stands for, then keep only firms we hold
-    const titles = (await search(env, word + " prop firm full name")).map((w) => w.title + " . " + w.content.slice(0, 200));
+    const titles = (await tavily(env, word + " prop firm full name")).map((w) => w.title + " . " + w.content.slice(0, 200));
     const hits = (n) => titles.filter((t) => firmsIn(t, [n]).length).length;
     const pool = found.length ? found : names;
     const best = pool.filter((n) => hits(n) >= 2).sort((a, b) => hits(b) - hits(a));

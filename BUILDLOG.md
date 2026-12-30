@@ -13,7 +13,7 @@ Any prop firm; answers in group and private chat; simple explanations; the owner
 ## How it works
 - Files: `Prop-Museum/*.md` (firms, `Price-*.md` prices), `museum/general/rules.md`. `/sync` copies them into D1 (40 per run).
 - Model order: Groq, Workers AI, Gemini, NVIDIA (NVIDIA is trial use only).
-- Web: Tavily, then Groq browser search. `/price` added by ChatGPT.
+- Web: Groq browser search, then Tavily. `/price` added by ChatGPT.
 - Codes: admin codes first; web codes only for firms with none, labelled unverified.
 - Limits: 10 questions a day per member (admin exempt).
 - Secrets: BOT_TOKEN, BOT_USERNAME, WEBHOOK_SECRET, TAVILY_API_KEY, GEMINI_API_KEY, NVIDIA_API_KEY, GROQ_API_KEY, GITHUB_TOKEN.
@@ -35,6 +35,7 @@ Any prop firm; answers in group and private chat; simple explanations; the owner
 - 30 Dec (Claude): broadcast picker to choose groups and private users. Mock tests.
 - 30 Dec (Claude): premium plan saved (FUTURE_PLANS.md); rate-limited models are skipped, all-failed message is friendly, Groq search backs up Tavily. Mock tests.
 - 30 Dec (Claude): member limit raised to 50 a day for marketing. Deployed.
+- 30 Dec (Claude): web search order is now Groq first, Tavily backup. Mock tests; deployed.
 - 29 Dec (ChatGPT): added four affiliate deal entries directly to live D1 `propbot`: Moneta Funded (both supplied coupons and tracking link), Blue Guardian (40%, `PrinceR`), NextLevel Funded (60%, `PRINCE`), and Eightcap (`PRINCE10`). Verified all four rows with a read-back query. No Worker code change or redeploy needed; Telegram `/codes` response not independently tested.
 
 ## Open
