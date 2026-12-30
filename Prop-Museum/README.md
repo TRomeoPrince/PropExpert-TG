@@ -161,6 +161,13 @@ Each firm file is written from official firm website/help-centre material only. 
 - [Lvlup Futures](Lvlup-Futures.md)
 - [Certa Futures](Certa-Futures.md)
 
+
+## Additional futures and multi-asset firms — December 2026
+
+- [FundYourEdge](FundYourEdge.md)
+- [SpiceProp](SpiceProp.md)
+- [FundedNext Futures](FundedNext-Futures.md)
+
 ## Pricing records
 
 - [Core Funded prices](Price-Core-Funded.md)
