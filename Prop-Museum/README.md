@@ -522,3 +522,8 @@ Short forms are recorded as explicit aliases, not separate firm records.
 ## Additional crypto prop firm — 30 December 2026
 
 - [WenCrypto](WenCrypto.md) — Single Pass, Double Pass and Buy Now, Pay Later; crypto-only simulated accounts, 10-business-day withdrawal cycle and EA prohibition.
+
+
+## Prelaunch futures provider — 30 December 2026
+
+- [Opal Futures — Prelaunch](Opal-Futures-Prelaunch.md) — planned Flex, Ascend and Pro programmes. The official site says it is not yet open; figures are prelaunch specifications, not live offers. Instant funding is not offered at launch.
