@@ -6,12 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **315 unique Markdown records**:
-- **292 firm, programme, status and institutional profiles**
+The Museum index currently links **316 unique Markdown records**:
+- **293 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 316 Markdown files: the README plus 315 indexed files. Those 315 README targets comprise 292 firm, programme, status and institutional profiles, 22 dated price snapshots and this one audit guide. All 315 non-README Markdown files are linked from README.md; no broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
+The directory contains 317 Markdown files: the README plus 316 indexed files. Those 316 README targets comprise 293 firm, programme, status and institutional profiles, 22 dated price snapshots and this one audit guide. All 316 non-README Markdown files are linked from README.md; no broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
@@ -89,3 +89,8 @@ This batch does not establish that the original 300-name list is complete. The o
 ## Yo Pips addition — 30 December 2026
 
 Added `Yo-Pips.md` as a new retail simulated FX/CFD prop-programme dossier. The record covers all five standard routes (Core, Edge, Summit, PassFirst and Instant), the published fee matrix, drawdown and trading rules, payouts, add-ons and refunds. It explicitly records the conflict between the general rules page (no standard best-day cap) and the FAQ (40% Best-Day Consistency on funded RTX5 stages); this is flagged for written clarification rather than silently resolved. The dossier and README index are being synchronized to D1 and checked against their GitHub blob SHA values.
+
+
+## Plutus Trade Base / PTB addition — 30 December 2026
+
+Added `Plutus-Trade-Base.md` for Plutus Trade Base. “PTB”, “PlutusTradeBase”, “PTB Funding” and the user's “Plutustraderbases” spelling are treated as aliases of the same provider, not separate firms. The dossier covers Lightning, Freedom, Adventure, Two-Step and Instant programmes; corporate disclosures; fees; payout mechanics; trading restrictions; KYC and country eligibility. The README index and D1 mirror are being updated against the current GitHub file hashes.
