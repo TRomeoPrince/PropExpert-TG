@@ -472,3 +472,10 @@ These profiles are separate from retail evaluation/challenge providers.
 ## Additional rules added — 30 December 2026
 
 - [Plutus Trade Base (PTB)](Plutus-Trade-Base.md) — also known as PTB, PlutusTradeBase, PTB Funding and “Plutustraderbases”; one firm, not separate entries. Covers Lightning, Freedom, Adventure, Two-Step and Instant.
+
+
+## Additional firms added — 30 December 2026
+
+- [VFunded](VFunded.md) — Sprint 1-Step, Classic 2-Step, Ascend 3-Step and Edge Instant; fees and phase-specific risk limits.
+- [PropHelix](PropHelix.md) — Odyssey seven-stage progression from $10K to $1M, plus separately advertised Instant, Steady and Vortex routes.
+- [Verodus](Verodus.md) — 1-Step, 2-Step Lite, 2-Step Pro and Instant; reward-phase conditions and incomplete public model matrix flagged.
