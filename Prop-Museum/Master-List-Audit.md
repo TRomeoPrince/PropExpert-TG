@@ -6,12 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **331 unique non-README Markdown records**:
-- **308 firm, programme, status and institutional profiles**
+The Museum index currently links **332 unique non-README Markdown records**:
+- **309 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 332 Markdown files: README.md plus 331 unique indexed records. README.md contains 334 Markdown link references, including repeated references, resolving to all 331 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
+The directory contains 333 Markdown files: README.md plus 332 unique indexed records. README.md contains 335 Markdown link references, including repeated references, resolving to all 332 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
@@ -165,3 +165,12 @@ The new records are based on official firm materials. Pricing is a dated snapsho
 | [WenCrypto](WenCrypto.md) | New crypto-only simulated firm record. Single Pass, Double Pass and Buy Now, Pay Later are separated. The 28-day inactivity rule qualifies its general no-fixed-deadline statement; EAs are prohibited. Payout methods and Uganda availability remain unverified. |
 
 The displayed fee examples are dated snapshots and should be rechecked against the selected account at checkout.
+
+
+## Prelaunch futures provider — 30 December 2026
+
+| Record | Classification and cautions |
+|---|---|
+| [Opal Futures — Prelaunch](Opal-Futures-Prelaunch.md) | Prelaunch/waitlist record only. The official website says it is not yet open and labels its rules as planned. Do not present it as an active purchasable firm or treat planned prices/rules as final. |
+
+This is a status record, not a claim that Opal Futures has launched. The terms state that Instant Funded accounts are not offered at launch.
