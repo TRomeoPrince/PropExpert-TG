@@ -6,12 +6,12 @@
 
 ## Repository coverage at this audit
 
-The Museum index currently links **332 unique non-README Markdown records**:
-- **309 firm, programme, status and institutional profiles**
+The Museum index currently links **333 unique non-README Markdown records**:
+- **310 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 333 Markdown files: README.md plus 332 unique indexed records. README.md contains 335 Markdown link references, including repeated references, resolving to all 332 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
+The directory contains 334 Markdown files: README.md plus 333 unique indexed records. README.md contains 336 Markdown link references, including repeated references, resolving to all 333 distinct non-README files. No broken Markdown links were found. The Cloudflare D1 `museum` table contains legacy duplicate rows and paths that are not part of the current GitHub directory, so its global row count is not a reliable measure of repository coverage. This audit certifies only the records explicitly synchronized and SHA-checked in each batch.
 
 ## Duplicate and alias handling
 
@@ -174,3 +174,12 @@ The displayed fee examples are dated snapshots and should be rechecked against t
 | [Opal Futures — Prelaunch](Opal-Futures-Prelaunch.md) | Prelaunch/waitlist record only. The official website says it is not yet open and labels its rules as planned. Do not present it as an active purchasable firm or treat planned prices/rules as final. |
 
 This is a status record, not a claim that Opal Futures has launched. The terms state that Instant Funded accounts are not offered at launch.
+
+
+## Additional FX and crypto prop firm — 30 December 2026
+
+| Record | Classification and cautions |
+|---|---|
+| [TradeXProp](TradeXProp.md) | New firm record. Forex X-1/X-2, Crypto X-1/X-2 and Instant Funded X are separated. The Forex X-2 minimum-day field differs between the main comparison and Help Desk article; crypto X-2 phase-target order should be confirmed at checkout. Funded-account capital is described as notional. |
+
+The firm makes promotional payout claims; these are identified as company claims rather than independently verified statistics. Country eligibility and payment access should be checked before purchase.
