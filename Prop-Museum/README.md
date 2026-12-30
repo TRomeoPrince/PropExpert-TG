@@ -479,3 +479,21 @@ These profiles are separate from retail evaluation/challenge providers.
 - [VFunded](VFunded.md) — Sprint 1-Step, Classic 2-Step, Ascend 3-Step and Edge Instant; fees and phase-specific risk limits.
 - [PropHelix](PropHelix.md) — Odyssey seven-stage progression from $10K to $1M, plus separately advertised Instant, Steady and Vortex routes.
 - [Verodus](Verodus.md) — 1-Step, 2-Step Lite, 2-Step Pro and Instant; reward-phase conditions and incomplete public model matrix flagged.
+
+
+## New firms and alias index — 30 December 2026
+
+- [Next Level Funded](Next-Level-Funded.md) — aliases: **NLF**, NextLvl Funded.
+- [Next Stage Funded](Next-Stage-Funded.md) — aliases: **NSF**, NextStageFunded. Distinct from Next Level Funded.
+- [VeloPerps](VeloPerps.md) — aliases: Velo; **VP** only when crypto-perpetual context makes it unambiguous.
+
+### Canonical name lookup
+
+| User query / alias | Canonical dossier |
+|---|---|
+| NLF, NextLvl Funded | Next Level Funded |
+| NSF, NextStageFunded | Next Stage Funded |
+| Velo, VeloPerps | VeloPerps |
+| VP | Ambiguous; require crypto-perps context before resolving to VeloPerps |
+
+Short forms are recorded as explicit aliases, not separate firm records.
