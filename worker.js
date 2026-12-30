@@ -56,12 +56,13 @@ async function handle(msg, env) {
   if (!msg?.text || msg.from?.is_bot || msg.is_automatic_forward) return;
   const bot = env.BOT_USERNAME.toLowerCase();
   const text = msg.text.trim();
+  let note = "";
   const reply = (t, rate) =>
     tg(env, "sendMessage", {
       ...(t.startsWith("Preview:") ? { reply_markup: { inline_keyboard: [[{ text: "Send", callback_data: "m:confirm" }, { text: "Cancel", callback_data: "m:cancel" }]] } } : {}),
       ...(rate ? { reply_markup: { inline_keyboard: [[{ text: "👍", callback_data: "fb:1" }, { text: "👎", callback_data: "fb:0" }]] } } : {}),
       chat_id: msg.chat.id,
-      text: t.slice(0, 4000),
+      text: (note + t).slice(0, 4000),
       reply_parameters: { message_id: msg.message_id },
       link_preview_options: { is_disabled: true },
     });
@@ -133,6 +134,12 @@ async function handle(msg, env) {
     return reply("You've reached today's question limit. Try again tomorrow.");
   }
 
+  const meant = await shortForm(env, question);
+  if (meant?.choices) return reply("Which firm do you mean by " + meant.word + ": " + meant.choices.join(", ") + "? Ask again with the full name.");
+  if (meant) {
+    note = "Taking " + meant.word + " as " + meant.name + ".\n\n";
+    question += " (" + meant.name + ")";
+  }
   const previous = follow ? last.a : msg.reply_to_message?.text;
   const followUp = !!previous && (repliedToBot || follow);
   const simplify = followUp && SIMPLER.test(question);
@@ -660,6 +667,36 @@ async function plan(env, question, topic) {
   ] });
   if (!text) return "I couldn't build that plan just now. Please try again.";
   return text + (web.length ? "\n\n(May include unverified web information. Check your account's rules.)" : "");
+}
+
+const NOT_FIRMS = "EA EAS CFD CFDS USD EUR GBP FOMO SL TP MT MT4 MT5 NFP CPI FOMC EOD KYC PNL RR DD US UK NY FX XAU XAUUSD NAS BTC ETH OK AI HFT PLS NB IS IT MY ON IN TO HOW WHAT THE CAN DO".split(" ");
+
+// Works out which firm a short form such as FN, NLF or "velo prop firm" means
+async function shortForm(env, question) {
+  const names = (await env.DB.prepare("SELECT DISTINCT title FROM museum WHERE path NOT LIKE 'museum/general/%'").all()).results.map((r) => r.title);
+  if (!names.length || firmsIn(question, names).length) return null;
+  const caps = question === question.toUpperCase() ? [] : (question.match(/\b[A-Z]{2,6}\b/g) || []).filter((w) => !NOT_FIRMS.includes(w));
+  const before = question.match(/\b([a-z0-9]{3,12}) prop ?firm/i);
+  const word = caps[0] || (before && !/^(a|the|this|that|any|which|what|best|good|new|another|my|your|one)$/i.test(before[1]) ? before[1] : "");
+  if (!word) return null;
+  const short = word.toLowerCase();
+  const known = await getState(env, "alias:" + short);
+  if (known && names.includes(known)) return { word, name: known };
+  const parts = (n) => n.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().match(/[a-z0-9]+/g) || [];
+  let found = names.filter((n) => parts(n).map((p) => p[0]).join("") === short || (short.length >= 4 && parts(n).join("").startsWith(short)));
+  if (found.length !== 1) {
+    // Ask the web what the short form stands for, then keep only firms we hold
+    const titles = (await search(env, word + " prop firm full name")).map((w) => w.title + " . " + w.content.slice(0, 200));
+    const hits = (n) => titles.filter((t) => firmsIn(t, [n]).length).length;
+    const pool = found.length ? found : names;
+    const best = pool.filter((n) => hits(n) >= 2).sort((a, b) => hits(b) - hits(a));
+    if (best.length && (best.length === 1 || hits(best[0]) > hits(best[1]))) found = [best[0]];
+  }
+  if (found.length === 1) {
+    await setState(env, "alias:" + short, found[0]);
+    return { word, name: found[0] };
+  }
+  return found.length ? { word, choices: found.slice(0, 4) } : null;
 }
 
 // Adds anything useful from the web to a written guide
