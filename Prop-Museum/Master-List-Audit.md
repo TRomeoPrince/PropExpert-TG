@@ -1,17 +1,17 @@
 # Master List Audit — coverage, aliases and unresolved verification
 
 - **Repository:** `TRomeoPrince/PropExpert-TG`
-- **Checked:** 29 December 2026
+- **Checked:** 30 December 2026
 - **Purpose:** prevent duplicate dossiers and distinguish retail challenge firms from institutional trading businesses.
 
 ## Repository coverage at this audit
 
-The Museum index currently links **252 unique Markdown records**:
-- **229 firm, programme, status and institutional profiles**
+The Museum index currently links **271 unique Markdown records**:
+- **248 firm, programme, status and institutional profiles**
 - **22 dated price snapshots**
 - **1 master-list audit guide**
 
-The directory contains 253 Markdown files: the README plus 252 indexed files. Those 252 README targets comprise 229 firm, programme, status and institutional profiles, 22 dated price snapshots and this one audit guide. The Cloudflare D1 `museum` table contains 252 unique records (all Markdown files except the README), with no duplicate paths. The D1 SHA values were compared against the GitHub repository tree; all 252 stored records match the current GitHub blob SHA.
+The directory contains 272 Markdown files: the README plus 271 indexed files. Those 252 README targets comprise 229 firm, programme, status and institutional profiles, 22 dated price snapshots and this one audit guide. The Cloudflare D1 `museum` table previously contained 252 unique records (all Markdown files except the README), with no duplicate paths. This batch adds 19 dossier paths; the D1 mirror must be synchronized and verified before its current count and hashes can be certified.
 
 ## Duplicate and alias handling
 
@@ -62,3 +62,25 @@ A firm appearing in this institutional section does not mean it sells retail fun
 - Prices are separate dated snapshots, not a live checkout-price feed.
 - No discount codes are stored in the Museum.
 - Repository document changes are not Worker-code changes; this audit did not require a Worker redeployment.
+
+
+## Batch 1 reconciliation — 30 December 2026
+
+Nineteen new Markdown dossiers were added in this batch. They cover eight retail programme providers and ten institutional trading/investment firms, plus one historical retail-firm record. The 20th name reviewed, Prop365, is treated as a former brand name of OneFunded and is not duplicated as a separate active provider.
+
+### New records
+- Retail: Foraxis, FundedHive, TradersYard, Strix Options, The Concept Trading, Next Level Funded, MFA Traders and Phoenix Trader Funding.
+- Institutional: Keyrock, Old Mission Capital, Jerpoint Capital, GSR, Gravity Team, Great Point Capital, Kershner Trading Group, Group One Trading and Aspect Capital.
+- Historical: Nyenburgh Holding B.V. (bankruptcy confirmed by the Dutch AFM) and The Trading Capital (historical third-party-only record; current operation not verified).
+
+### Alias and status decisions
+- Prop365 is a former name of OneFunded; do not create a duplicate active dossier.
+- Nyenburgh Holding B.V. is marked bankrupt, not an active trader opportunity.
+- The Trading Capital record is explicitly historical and third-party sourced because no functioning official site or current official rulebook was verified. Do not confuse it with unrelated entities using “Trading Capital” in their names.
+- Institutional firms are not retail challenge providers; no retail fees, drawdown rules or payout splits are inferred for them.
+
+### Coverage count after this batch
+The previous audit counted 229 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide (252 indexed records). After adding 19 dossiers, the index contains **271 unique Markdown records**: 248 firm/programme/status/institutional profiles, 22 price snapshots and one audit guide. The repository directory contains 272 Markdown files including README.md. D1 synchronization and SHA verification are to be completed for this batch before treating the mirror as current.
+
+### Remaining master-list work
+This batch does not establish that the original 300-name list is complete. The original-list source still needs full alias-aware reconciliation, and the 105 names that were not recoverable in the earlier history remain unresolved until the original list is recovered. Do not claim the museum is complete based only on this batch.
